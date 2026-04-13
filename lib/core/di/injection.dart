@@ -1,0 +1,77 @@
+// BLOC_FILE
+import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter_blueprint/core/network/auth_interceptor.dart';
+import 'package:flutter_blueprint/core/network/dio_client.dart';
+import 'package:flutter_blueprint/core/network/network_info.dart';
+import 'package:flutter_blueprint/core/theme/theme_cubit.dart';
+import 'package:flutter_blueprint/features/auth/data/datasources/auth_local_data_source.dart';
+import 'package:flutter_blueprint/features/auth/data/datasources/auth_remote_data_source.dart';
+import 'package:flutter_blueprint/features/auth/data/repositories/auth_repository_impl.dart';
+import 'package:flutter_blueprint/features/auth/domain/repositories/auth_repository.dart';
+import 'package:flutter_blueprint/features/auth/domain/usecases/forgot_password_usecase.dart';
+import 'package:flutter_blueprint/features/auth/domain/usecases/get_current_user_usecase.dart';
+import 'package:flutter_blueprint/features/auth/domain/usecases/login_usecase.dart';
+import 'package:flutter_blueprint/features/auth/domain/usecases/logout_usecase.dart';
+import 'package:flutter_blueprint/features/auth/domain/usecases/signup_usecase.dart';
+import 'package:flutter_blueprint/features/auth/presentation/state/bloc/auth_bloc.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:get_it/get_it.dart';
+
+final sl = GetIt.instance;
+
+Future<void> configureDependencies() async {
+  // External
+  sl.registerLazySingleton<FlutterSecureStorage>(
+    () => const FlutterSecureStorage(),
+  );
+  sl.registerLazySingleton<Connectivity>(Connectivity.new);
+
+  // Core
+  sl.registerLazySingleton<AuthInterceptor>(
+    () => AuthInterceptor(secureStorage: sl()),
+  );
+  sl.registerLazySingleton(
+    () => DioClient.createDio(authInterceptor: sl()),
+  );
+  sl.registerLazySingleton<NetworkInfo>(
+    () => NetworkInfoImpl(connectivity: sl()),
+  );
+
+  // Theme
+  sl.registerFactory(ThemeCubit.new);
+
+  // Auth - Data sources
+  sl.registerLazySingleton<AuthRemoteDataSource>(
+    () => AuthRemoteDataSource(sl()),
+  );
+  sl.registerLazySingleton<AuthLocalDataSource>(
+    () => AuthLocalDataSourceImpl(secureStorage: sl()),
+  );
+
+  // Auth - Repository
+  sl.registerLazySingleton<AuthRepository>(
+    () => AuthRepositoryImpl(
+      remoteDataSource: sl(),
+      localDataSource: sl(),
+      networkInfo: sl(),
+    ),
+  );
+
+  // Auth - Use cases
+  sl.registerLazySingleton(() => LoginUsecase(sl()));
+  sl.registerLazySingleton(() => SignupUsecase(sl()));
+  sl.registerLazySingleton(() => ForgotPasswordUsecase(sl()));
+  sl.registerLazySingleton(() => LogoutUsecase(sl()));
+  sl.registerLazySingleton(() => GetCurrentUserUsecase(sl()));
+
+  // Auth - Bloc
+  sl.registerFactory(
+    () => AuthBloc(
+      loginUsecase: sl(),
+      signupUsecase: sl(),
+      forgotPasswordUsecase: sl(),
+      logoutUsecase: sl(),
+      getCurrentUserUsecase: sl(),
+    ),
+  );
+}

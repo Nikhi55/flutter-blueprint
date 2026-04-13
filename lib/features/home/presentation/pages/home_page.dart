@@ -1,0 +1,123 @@
+import 'package:flutter/material.dart';
+// BLOC_START
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_blueprint/core/theme/theme_cubit.dart';
+import 'package:flutter_blueprint/features/auth/presentation/state/bloc/auth_bloc.dart';
+import 'package:flutter_blueprint/features/auth/presentation/state/bloc/auth_event.dart';
+import 'package:flutter_blueprint/features/auth/presentation/state/bloc/auth_state.dart'
+    as bloc_state;
+// BLOC_END
+// RIVERPOD_START
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_blueprint/core/theme/theme_provider.dart';
+import 'package:flutter_blueprint/features/auth/presentation/state/riverpod/auth_notifier.dart';
+import 'package:flutter_blueprint/features/auth/presentation/state/riverpod/auth_state.dart'
+    as riverpod_state;
+// RIVERPOD_END
+import 'package:flutter_blueprint/core/utils/extensions/context_extensions.dart';
+
+// RIVERPOD_START
+class HomePage extends ConsumerWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final authState = ref.watch(authNotifierProvider);
+    final userName = authState is riverpod_state.AuthAuthenticated
+        ? authState.user.name
+        : 'User';
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Home'),
+        actions: [
+          IconButton(
+            icon: Icon(
+              context.isDarkMode ? Icons.light_mode : Icons.dark_mode,
+            ),
+            onPressed: () =>
+                ref.read(themeModeProvider.notifier).toggleTheme(),
+          ),
+          IconButton(
+            icon: const Icon(Icons.logout),
+            onPressed: () =>
+                ref.read(authNotifierProvider.notifier).logout(),
+          ),
+        ],
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              'Welcome, $userName!',
+              style: context.textTheme.headlineMedium,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'Start building your app here.',
+              style: context.textTheme.bodyLarge?.copyWith(
+                color: context.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+// RIVERPOD_END
+// BLOC_START
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<AuthBloc, bloc_state.AuthState>(
+      builder: (context, state) {
+        final userName = state is bloc_state.AuthAuthenticated
+            ? state.user.name
+            : 'User';
+
+        return Scaffold(
+          appBar: AppBar(
+            title: const Text('Home'),
+            actions: [
+              IconButton(
+                icon: Icon(
+                  context.isDarkMode ? Icons.light_mode : Icons.dark_mode,
+                ),
+                onPressed: () =>
+                    context.read<ThemeCubit>().toggleTheme(),
+              ),
+              IconButton(
+                icon: const Icon(Icons.logout),
+                onPressed: () =>
+                    context.read<AuthBloc>().add(const AuthEvent.logout()),
+              ),
+            ],
+          ),
+          body: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  'Welcome, $userName!',
+                  style: context.textTheme.headlineMedium,
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'Start building your app here.',
+                  style: context.textTheme.bodyLarge?.copyWith(
+                    color: context.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+// BLOC_END

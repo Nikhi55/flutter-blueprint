@@ -1,0 +1,115 @@
+import 'package:flutter/material.dart';
+// BLOC_START
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_blueprint/core/di/injection.dart';
+import 'package:flutter_blueprint/core/router/router_notifier.bloc.dart';
+import 'package:flutter_blueprint/core/theme/theme_cubit.dart';
+import 'package:flutter_blueprint/features/auth/presentation/state/bloc/auth_bloc.dart';
+import 'package:flutter_blueprint/features/auth/presentation/state/bloc/auth_event.dart';
+// BLOC_END
+// RIVERPOD_START
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_blueprint/core/router/router_notifier.dart';
+import 'package:flutter_blueprint/core/theme/theme_provider.dart';
+import 'package:flutter_blueprint/features/auth/presentation/state/riverpod/auth_notifier.dart';
+// RIVERPOD_END
+import 'package:flutter_blueprint/core/constants/app_constants.dart';
+import 'package:flutter_blueprint/core/router/app_router.dart';
+import 'package:flutter_blueprint/core/theme/app_theme.dart';
+
+// RIVERPOD_START
+class App extends ConsumerStatefulWidget {
+  const App({super.key});
+
+  @override
+  ConsumerState<App> createState() => _AppState();
+}
+
+class _AppState extends ConsumerState<App> {
+  late final AppRouter _appRouter;
+
+  @override
+  void initState() {
+    super.initState();
+    final notifier = ref.read(routerNotifierProvider);
+    _appRouter = AppRouter(notifier: notifier);
+
+    // Check auth status on app start
+    Future.microtask(
+      () => ref.read(authNotifierProvider.notifier).checkAuthStatus(),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final themeMode = ref.watch(themeModeProvider);
+
+    return MaterialApp.router(
+      title: AppConstants.appName,
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      themeMode: themeMode,
+      routerConfig: _appRouter.router,
+    );
+  }
+}
+// RIVERPOD_END
+// BLOC_START
+class App extends StatefulWidget {
+  const App({super.key});
+
+  @override
+  State<App> createState() => _AppState();
+}
+
+class _AppState extends State<App> {
+  late final AuthBloc _authBloc;
+  late final ThemeCubit _themeCubit;
+  late final RouterNotifier _routerNotifier;
+  late final AppRouter _appRouter;
+
+  @override
+  void initState() {
+    super.initState();
+    _authBloc = sl<AuthBloc>();
+    _themeCubit = sl<ThemeCubit>();
+    _routerNotifier = RouterNotifier(authBloc: _authBloc);
+    _appRouter = AppRouter(notifier: _routerNotifier);
+
+    // Check auth status on app start
+    _authBloc.add(const AuthEvent.checkAuthStatus());
+  }
+
+  @override
+  void dispose() {
+    _routerNotifier.dispose();
+    _authBloc.close();
+    _themeCubit.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: _authBloc),
+        BlocProvider.value(value: _themeCubit),
+      ],
+      child: BlocBuilder<ThemeCubit, ThemeMode>(
+        bloc: _themeCubit,
+        builder: (context, themeMode) {
+          return MaterialApp.router(
+            title: AppConstants.appName,
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.light(),
+            darkTheme: AppTheme.dark(),
+            themeMode: themeMode,
+            routerConfig: _appRouter.router,
+          );
+        },
+      ),
+    );
+  }
+}
+// BLOC_END
