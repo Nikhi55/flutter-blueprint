@@ -18,26 +18,68 @@ enum StateManagement {
   }
 }
 
+class SetupOptions {
+  const SetupOptions({
+    required this.stateManagement,
+    required this.includeCache,
+    required this.includeResponsive,
+    required this.includeDebug,
+  });
+
+  final StateManagement stateManagement;
+  final bool includeCache;
+  final bool includeResponsive;
+  final bool includeDebug;
+
+  /// Tags to remove: the unused state management + any deselected features.
+  Set<String> get removeTags {
+    final tags = <String>{
+      stateManagement == StateManagement.riverpod ? 'BLOC' : 'RIVERPOD',
+    };
+    if (!includeCache) tags.add('CACHE');
+    if (!includeResponsive) tags.add('RESPONSIVE');
+    if (!includeDebug) tags.add('DEBUG');
+    return tags;
+  }
+
+  /// Tags to keep (strip markers but retain content).
+  Set<String> get keepTags {
+    final tags = <String>{
+      stateManagement == StateManagement.riverpod ? 'RIVERPOD' : 'BLOC',
+    };
+    if (includeCache) tags.add('CACHE');
+    if (includeResponsive) tags.add('RESPONSIVE');
+    if (includeDebug) tags.add('DEBUG');
+    return tags;
+  }
+}
+
 class CliRunner {
   CliRunner({
     required this.projectRoot,
-    required this.choice,
+    required this.options,
   });
 
   final String projectRoot;
-  final StateManagement choice;
+  final SetupOptions options;
 
   Future<void> run() async {
-    final fileCleaner = FileCleaner(projectRoot: projectRoot, choice: choice);
-    final pubspecModifier = PubspecModifier(projectRoot: projectRoot, choice: choice);
+    final fileCleaner = FileCleaner(
+      projectRoot: projectRoot,
+      options: options,
+    );
+    final pubspecModifier = PubspecModifier(
+      projectRoot: projectRoot,
+      choice: options.stateManagement,
+    );
     final buildRunnerExecutor = BuildRunnerExecutor(projectRoot: projectRoot);
 
-    // Step 1: Remove unused state management files
+    // Step 1: Remove unused files
     stdout.write('  [1/4] Removing unused files...              ');
     fileCleaner.clean();
     print('done');
 
-    // Step 2: Strip comment blocks from files
+    // Step 2: Strip comment blocks
     stdout.write('  [2/4] Cleaning up code markers...            ');
     fileCleaner.stripCommentBlocks();
     print('done');
@@ -47,7 +89,7 @@ class CliRunner {
     pubspecModifier.modify();
     print('done');
 
-    // Step 4: Run flutter pub get and build_runner
+    // Step 4: Run flutter pub get + build_runner
     stdout.write('  [4/4] Running flutter pub get...             ');
     await buildRunnerExecutor.runPubGet();
     print('done');

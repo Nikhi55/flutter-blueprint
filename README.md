@@ -16,10 +16,71 @@ flutter run --dart-define=ENV=dev
 ```
 
 The setup CLI will:
-- Ask you to choose Riverpod or Bloc
-- Remove unused state management code
+- Ask you to choose **Riverpod** or **Bloc**
+- Ask you to opt-in to premium features:
+  - Offline caching + sync queue
+  - Responsive layout toolkit
+  - Debug overlay (debug-mode only)
+- Remove all unselected code
 - Update dependencies in pubspec.yaml
 - Run `flutter pub get` and `build_runner`
+
+## Premium Features
+
+### 🌐 Offline-First Caching (opt-in)
+Every GET request gets automatic caching. Mutations (POST/PUT/DELETE) made offline are queued to SharedPreferences and replayed on reconnect.
+
+```dart
+// Default (cacheFirst): serves cache immediately, fetches network on miss
+await api.getProducts();
+
+// Per-request policy override
+await api.getProducts(
+  options: Options(extra: {
+    'cachePolicy': CachePolicy.networkFirst,
+    'cacheMaxAge': Duration(hours: 1),
+  }),
+);
+```
+
+Policies: `cacheFirst` (default) · `networkFirst` · `networkOnly` · `cacheOnly`
+
+### 📐 Responsive Layout Toolkit (opt-in)
+Breakpoint-aware widgets and context helpers.
+
+```dart
+// Choose between three layouts
+ResponsiveBuilder(
+  mobile: (_) => MobileView(),
+  tablet: (_) => TabletView(),
+  desktop: (_) => DesktopView(),
+)
+
+// Per-breakpoint values
+final padding = context.responsiveValue(
+  mobile: 16.0, tablet: 24.0, desktop: 32.0,
+);
+
+// Shortcuts
+if (context.isDesktop) { ... }
+
+// Pre-built adaptive nav (bottom bar / rail / drawer)
+AdaptiveLayout(
+  body: PageView(...),
+  destinations: [...],
+  selectedIndex: index,
+  onDestinationSelected: onTap,
+)
+```
+
+### 🐛 Debug Overlay (opt-in, debug-mode only)
+Draggable floating button unlocks an in-app developer panel with four tabs:
+- **API Logs**: live feed of every request/response with duration, status codes, and JSON bodies
+- **Prefs**: view/edit/delete SharedPreferences keys on the fly
+- **Device**: env, screen size, locale, platform, and more (copy-to-clipboard)
+- **Actions**: force logout, clear cache, env switch reminder
+
+Zero overhead in release builds — the entire overlay is guarded by `kDebugMode`.
 
 ## Architecture
 

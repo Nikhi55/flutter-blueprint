@@ -7,69 +7,69 @@ import 'cli_runner.dart';
 class FileCleaner {
   FileCleaner({
     required this.projectRoot,
-    required this.choice,
+    required this.options,
   });
 
   final String projectRoot;
-  final StateManagement choice;
+  final SetupOptions options;
 
-  /// The tag to KEEP (chosen by the user)
-  String get _keepTag {
-    switch (choice) {
-      case StateManagement.riverpod:
-        return 'RIVERPOD';
-      case StateManagement.bloc:
-        return 'BLOC';
-    }
-  }
+  Set<String> get _removeTags => options.removeTags;
+  Set<String> get _keepTags => options.keepTags;
 
-  /// The tag to REMOVE
-  String get _removeTag {
-    switch (choice) {
-      case StateManagement.riverpod:
-        return 'BLOC';
-      case StateManagement.bloc:
-        return 'RIVERPOD';
-    }
-  }
-
-  /// Delete files and directories belonging to the unused state management.
+  /// Delete files and directories belonging to deselected features / state mgmt.
   void clean() {
     final libDir = Directory(p.join(projectRoot, 'lib'));
 
-    // Delete directories named after the unused variant
-    _deleteMatchingDirs(libDir, _removeTag.toLowerCase());
+    // Delete directories named after unused state management variants
+    // (matches `bloc/` or `riverpod/` dirs under presentation/state/)
+    for (final tag in _removeTags) {
+      if (tag == 'BLOC' || tag == 'RIVERPOD') {
+        _deleteMatchingDirs(libDir, tag.toLowerCase());
+      }
+    }
 
-    // Delete files with the unused variant marker comment
+    // Delete entire feature directories for deselected features
+    if (_removeTags.contains('CACHE')) {
+      _deleteDir(p.join(projectRoot, 'lib', 'core', 'cache'));
+    }
+    if (_removeTags.contains('RESPONSIVE')) {
+      _deleteDir(p.join(projectRoot, 'lib', 'core', 'responsive'));
+    }
+    if (_removeTags.contains('DEBUG')) {
+      _deleteDir(p.join(projectRoot, 'lib', 'core', 'debug'));
+    }
+
+    // Delete files marked with any {TAG}_FILE comment on line 1
     _deleteMarkedFiles(libDir);
 
-    // Delete specific known files
-    _deleteSpecificFiles();
+    // Delete state-management-specific top-level files
+    _deleteStateManagementFiles();
   }
 
-  /// Delete directories matching the unused state management name.
-  /// e.g., `riverpod/` or `bloc/` directories under `state/`
+  void _deleteDir(String path) {
+    final dir = Directory(path);
+    if (dir.existsSync()) dir.deleteSync(recursive: true);
+  }
+
   void _deleteMatchingDirs(Directory dir, String dirName) {
     if (!dir.existsSync()) return;
-
     for (final entity in dir.listSync(recursive: true)) {
       if (entity is Directory && p.basename(entity.path) == dirName) {
-        entity.deleteSync(recursive: true);
+        if (entity.existsSync()) entity.deleteSync(recursive: true);
       }
     }
   }
 
-  /// Delete files that have a comment marker for the unused variant.
-  /// Files with `// BLOC_FILE` or `// RIVERPOD_FILE` at the top.
+  /// Delete files whose first line matches `// {TAG}_FILE` for any removed tag.
   void _deleteMarkedFiles(Directory dir) {
     if (!dir.existsSync()) return;
 
-    final marker = '// ${_removeTag}_FILE';
+    final markers = _removeTags.map((t) => '// ${t}_FILE').toSet();
 
     for (final entity in dir.listSync(recursive: true)) {
       if (entity is File && entity.path.endsWith('.dart')) {
         final firstLine = _readFirstLine(entity);
-        if (firstLine != null && firstLine.trim() == marker) {
+        if (firstLine != null && markers.contains(firstLine.trim())) {
           entity.deleteSync();
         }
       }
@@ -85,37 +85,34 @@ class FileCleaner {
     }
   }
 
-  /// Delete specific files based on choice.
-  void _deleteSpecificFiles() {
-    final filesToDelete = <String>[];
+  /// Delete DI/theme/router files specific to the unused state management.
+  void _deleteStateManagementFiles() {
+    final toDelete = <String>[];
 
-    if (choice == StateManagement.riverpod) {
-      // Remove Bloc-specific files
-      filesToDelete.addAll([
+    if (_removeTags.contains('BLOC')) {
+      toDelete.addAll([
         'lib/core/di/injection.dart',
         'lib/core/theme/theme_cubit.dart',
         'lib/core/router/router_notifier.bloc.dart',
       ]);
-    } else {
-      // Remove Riverpod-specific files
-      filesToDelete.addAll([
+    }
+    if (_removeTags.contains('RIVERPOD')) {
+      toDelete.addAll([
         'lib/core/di/providers.dart',
         'lib/core/theme/theme_provider.dart',
         'lib/core/router/router_notifier.dart',
       ]);
     }
 
-    for (final filePath in filesToDelete) {
-      final file = File(p.join(projectRoot, filePath));
-      if (file.existsSync()) {
-        file.deleteSync();
-      }
+    for (final rel in toDelete) {
+      final f = File(p.join(projectRoot, rel));
+      if (f.existsSync()) f.deleteSync();
     }
   }
 
-  /// Strip comment blocks from all Dart files.
-  /// Removes lines between `// {TAG}_START` and `// {TAG}_END` (inclusive)
-  /// for the unused variant, and removes just the markers for the kept variant.
+  /// Strip comment blocks (`// {TAG}_START` ... `// {TAG}_END`) from all Dart files.
+  /// For removed tags: delete the entire block including markers.
+  /// For kept tags: delete only the marker lines, keep the content.
   void stripCommentBlocks() {
     final libDir = Directory(p.join(projectRoot, 'lib'));
     if (!libDir.existsSync()) return;
@@ -129,67 +126,64 @@ class FileCleaner {
 
   void _stripBlocksFromFile(File file) {
     final lines = file.readAsLinesSync();
+
+    // Collect all the START/END markers for remove and keep tags.
+    final removeStarts = <String>{};
+    final removeEnds = <String>{};
+    for (final tag in _removeTags) {
+      removeStarts.addAll([
+        '// ${tag}_START',
+        '// ${tag}_DEPS_START',
+        '// ${tag}_DEV_DEPS_START',
+      ]);
+      removeEnds.addAll([
+        '// ${tag}_END',
+        '// ${tag}_DEPS_END',
+        '// ${tag}_DEV_DEPS_END',
+      ]);
+    }
+
+    final keepMarkers = <String>{};
+    for (final tag in _keepTags) {
+      keepMarkers.addAll([
+        '// ${tag}_START',
+        '// ${tag}_END',
+        '// ${tag}_DEPS_START',
+        '// ${tag}_DEPS_END',
+        '// ${tag}_DEV_DEPS_START',
+        '// ${tag}_DEV_DEPS_END',
+      ]);
+    }
+
     final result = <String>[];
-
-    final removeStart = '// ${_removeTag}_START';
-    final removeEnd = '// ${_removeTag}_END';
-    final keepStart = '// ${_keepTag}_START';
-    final keepEnd = '// ${_keepTag}_END';
-
-    // Also handle dep markers in pubspec-like comments
-    final removeDepsStart = '// ${_removeTag}_DEPS_START';
-    final removeDepsEnd = '// ${_removeTag}_DEPS_END';
-    final removeDevDepsStart = '// ${_removeTag}_DEV_DEPS_START';
-    final removeDevDepsEnd = '// ${_removeTag}_DEV_DEPS_END';
-
     var skipping = false;
 
     for (final line in lines) {
       final trimmed = line.trim();
 
-      // Start skipping the removed variant's block
-      if (trimmed == removeStart ||
-          trimmed == removeDepsStart ||
-          trimmed == removeDevDepsStart) {
+      if (removeStarts.contains(trimmed)) {
         skipping = true;
         continue;
       }
-
-      // Stop skipping
-      if (trimmed == removeEnd ||
-          trimmed == removeDepsEnd ||
-          trimmed == removeDevDepsEnd) {
+      if (removeEnds.contains(trimmed)) {
         skipping = false;
         continue;
       }
-
       if (skipping) continue;
 
-      // Remove the kept variant's markers (but keep the content)
-      if (trimmed == keepStart || trimmed == keepEnd) {
-        continue;
-      }
-
-      // Remove KEEP dep markers too
-      if (trimmed == '// ${_keepTag}_DEPS_START' ||
-          trimmed == '// ${_keepTag}_DEPS_END' ||
-          trimmed == '// ${_keepTag}_DEV_DEPS_START' ||
-          trimmed == '// ${_keepTag}_DEV_DEPS_END') {
-        continue;
-      }
+      // Strip kept-tag markers (keep content between them)
+      if (keepMarkers.contains(trimmed)) continue;
 
       result.add(line);
     }
 
-    // Remove consecutive blank lines (more than 2)
+    // Collapse runs of blank lines to max 2
     final cleaned = <String>[];
     var consecutiveBlank = 0;
     for (final line in result) {
       if (line.trim().isEmpty) {
         consecutiveBlank++;
-        if (consecutiveBlank <= 2) {
-          cleaned.add(line);
-        }
+        if (consecutiveBlank <= 2) cleaned.add(line);
       } else {
         consecutiveBlank = 0;
         cleaned.add(line);

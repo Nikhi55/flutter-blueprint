@@ -1,6 +1,11 @@
 // RIVERPOD_FILE
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
+// CACHE_START
+import 'package:flutter_blueprint/core/cache/cache_interceptor.dart';
+import 'package:flutter_blueprint/core/cache/cache_manager.dart';
+import 'package:flutter_blueprint/core/cache/sync_queue.dart';
+// CACHE_END
 import 'package:flutter_blueprint/core/network/auth_interceptor.dart';
 import 'package:flutter_blueprint/core/network/dio_client.dart';
 import 'package:flutter_blueprint/core/network/network_info.dart';
@@ -15,6 +20,9 @@ import 'package:flutter_blueprint/features/auth/domain/usecases/logout_usecase.d
 import 'package:flutter_blueprint/features/auth/domain/usecases/signup_usecase.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+// CACHE_START
+import 'package:shared_preferences/shared_preferences.dart';
+// CACHE_END
 
 // External
 final secureStorageProvider = Provider<FlutterSecureStorage>(
@@ -25,17 +33,57 @@ final connectivityProvider = Provider<Connectivity>(
   (ref) => Connectivity(),
 );
 
+// CACHE_START
+/// Must be overridden in main.dart with the resolved SharedPreferences instance.
+/// Example: ProviderScope(overrides: [sharedPreferencesProvider.overrideWithValue(prefs)])
+final sharedPreferencesProvider = Provider<SharedPreferences>(
+  (ref) => throw UnimplementedError('Override in main.dart'),
+);
+
+final cacheManagerProvider = Provider<CacheManager>(
+  (ref) => SharedPrefsCacheManager(prefs: ref.watch(sharedPreferencesProvider)),
+);
+
+final cacheInterceptorProvider = Provider<CacheInterceptor>(
+  (ref) => CacheInterceptor(
+    cacheManager: ref.watch(cacheManagerProvider),
+    networkInfo: ref.watch(networkInfoProvider),
+  ),
+);
+
+final syncQueueProvider = Provider<SyncQueue>(
+  (ref) => SyncQueue(
+    prefs: ref.watch(sharedPreferencesProvider),
+    networkInfo: ref.watch(networkInfoProvider),
+  ),
+);
+
+final syncQueueInterceptorProvider = Provider<SyncQueueInterceptor>(
+  (ref) => SyncQueueInterceptor(
+    syncQueue: ref.watch(syncQueueProvider),
+    networkInfo: ref.watch(networkInfoProvider),
+    dioFactory: () => ref.read(dioProvider),
+  ),
+);
+// CACHE_END
+
 // Core - Network
 final authInterceptorProvider = Provider<AuthInterceptor>(
   (ref) => AuthInterceptor(secureStorage: ref.watch(secureStorageProvider)),
 );
 
-final dioProvider = Provider<Dio>(
-  (ref) => DioClient.createDio(authInterceptor: ref.watch(authInterceptorProvider)),
-);
-
 final networkInfoProvider = Provider<NetworkInfo>(
   (ref) => NetworkInfoImpl(connectivity: ref.watch(connectivityProvider)),
+);
+
+final dioProvider = Provider<Dio>(
+  (ref) => DioClient.createDio(
+    authInterceptor: ref.watch(authInterceptorProvider),
+    // CACHE_START
+    cacheInterceptor: ref.watch(cacheInterceptorProvider),
+    syncQueueInterceptor: ref.watch(syncQueueInterceptorProvider),
+    // CACHE_END
+  ),
 );
 
 // Auth - Data sources

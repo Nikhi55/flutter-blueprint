@@ -39,10 +39,34 @@ Future<void> main(List<String> args) async {
   }
 
   print('');
-  print('  Setting up ${choice.displayName}...');
+  final includeCache = _promptYesNo(
+    '  ? Include offline caching + sync queue?',
+    defaultYes: true,
+  );
+  final includeResponsive = _promptYesNo(
+    '  ? Include responsive layout toolkit?',
+    defaultYes: true,
+  );
+  final includeDebug = _promptYesNo(
+    '  ? Include debug overlay (debug mode only)?',
+    defaultYes: true,
+  );
+
+  final options = SetupOptions(
+    stateManagement: choice,
+    includeCache: includeCache,
+    includeResponsive: includeResponsive,
+    includeDebug: includeDebug,
+  );
+
+  print('');
+  print('  Setting up ${choice.displayName}'
+      '${includeCache ? ' + Cache' : ''}'
+      '${includeResponsive ? ' + Responsive' : ''}'
+      '${includeDebug ? ' + Debug' : ''}...');
   print('');
 
-  final runner = CliRunner(projectRoot: projectRoot, choice: choice);
+  final runner = CliRunner(projectRoot: projectRoot, options: options);
   await runner.run();
 
   print('');
@@ -51,4 +75,12 @@ Future<void> main(List<String> args) async {
   print('  Next steps:');
   print('    flutter run --dart-define=ENV=dev');
   print('');
+}
+
+bool _promptYesNo(String prompt, {required bool defaultYes}) {
+  final suffix = defaultYes ? ' (Y/n): ' : ' (y/N): ';
+  stdout.write('$prompt$suffix');
+  final input = stdin.readLineSync()?.trim().toLowerCase() ?? '';
+  if (input.isEmpty) return defaultYes;
+  return input == 'y' || input == 'yes';
 }

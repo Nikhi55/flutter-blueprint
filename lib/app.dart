@@ -14,6 +14,9 @@ import 'package:flutter_blueprint/core/theme/theme_provider.dart';
 import 'package:flutter_blueprint/features/auth/presentation/state/riverpod/auth_notifier.dart';
 // RIVERPOD_END
 import 'package:flutter_blueprint/core/constants/app_constants.dart';
+// DEBUG_START
+import 'package:flutter_blueprint/core/debug/debug_overlay.dart';
+// DEBUG_END
 import 'package:flutter_blueprint/core/router/app_router.dart';
 import 'package:flutter_blueprint/core/theme/app_theme.dart';
 
@@ -51,6 +54,11 @@ class _AppState extends ConsumerState<App> {
       darkTheme: AppTheme.dark(),
       themeMode: themeMode,
       routerConfig: _appRouter.router,
+      // DEBUG_START
+      builder: (context, child) => DebugOverlay(
+        child: child ?? const SizedBox.shrink(),
+      ),
+      // DEBUG_END
     );
   }
 }
@@ -106,6 +114,11 @@ class _AppState extends State<App> {
             darkTheme: AppTheme.dark(),
             themeMode: themeMode,
             routerConfig: _appRouter.router,
+            // DEBUG_START
+            builder: (context, child) => DebugOverlay(
+              child: child ?? const SizedBox.shrink(),
+            ),
+            // DEBUG_END
           );
         },
       ),
