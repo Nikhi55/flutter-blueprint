@@ -117,27 +117,25 @@ class SyncQueue {
   void dispose() {
     _statusController.close();
   }
-}
 
-class SyncQueueInterceptor extends Interceptor {
-  SyncQueueInterceptor({
-    required SyncQueue syncQueue,
-    required NetworkInfo networkInfo,
-    required Dio Function() dioFactory,
-  })  : _syncQueue = syncQueue,
-        _networkInfo = networkInfo,
-        _dioFactory = dioFactory {
-    _subscription = _networkInfo.onConnectivityChanged.listen((connected) {
+  /// Convenience: listen for connectivity changes and auto-process.
+  /// Caller supplies the Dio instance lazily to avoid circular DI.
+  StreamSubscription<bool> watchConnectivity(Dio Function() dioProvider) {
+    return _networkInfo.onConnectivityChanged.listen((connected) {
       if (connected) {
-        _syncQueue.processQueue(_dioFactory());
+        processQueue(dioProvider());
       }
     });
   }
+}
+
+/// Dio interceptor that enqueues mutating requests on network failure.
+/// Does NOT depend on Dio to avoid circular DI.
+/// Call [SyncQueue.watchConnectivity] separately to trigger replays.
+class SyncQueueInterceptor extends Interceptor {
+  SyncQueueInterceptor({required SyncQueue syncQueue}) : _syncQueue = syncQueue;
 
   final SyncQueue _syncQueue;
-  final NetworkInfo _networkInfo;
-  final Dio Function() _dioFactory;
-  late final StreamSubscription<bool> _subscription;
 
   static const Set<String> _mutatingMethods = {'POST', 'PUT', 'PATCH', 'DELETE'};
 
@@ -163,9 +161,5 @@ class SyncQueueInterceptor extends Interceptor {
     }
 
     handler.next(err);
-  }
-
-  void dispose() {
-    _subscription.cancel();
   }
 }

@@ -1,7 +1,7 @@
 // BLOC_FILE
 import 'package:connectivity_plus/connectivity_plus.dart';
-// CACHE_START
 import 'package:dio/dio.dart';
+// CACHE_START
 import 'package:flutter_blueprint/core/cache/cache_interceptor.dart';
 import 'package:flutter_blueprint/core/cache/cache_manager.dart';
 import 'package:flutter_blueprint/core/cache/sync_queue.dart';
@@ -62,11 +62,7 @@ Future<void> configureDependencies() async {
     () => SyncQueue(prefs: sl(), networkInfo: sl()),
   );
   sl.registerLazySingleton<SyncQueueInterceptor>(
-    () => SyncQueueInterceptor(
-      syncQueue: sl(),
-      networkInfo: sl(),
-      dioFactory: () => sl<Dio>(),
-    ),
+    () => SyncQueueInterceptor(syncQueue: sl()),
   );
   // CACHE_END
 

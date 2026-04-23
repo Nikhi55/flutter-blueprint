@@ -59,11 +59,7 @@ final syncQueueProvider = Provider<SyncQueue>(
 );
 
 final syncQueueInterceptorProvider = Provider<SyncQueueInterceptor>(
-  (ref) => SyncQueueInterceptor(
-    syncQueue: ref.watch(syncQueueProvider),
-    networkInfo: ref.watch(networkInfoProvider),
-    dioFactory: () => ref.read(dioProvider),
-  ),
+  (ref) => SyncQueueInterceptor(syncQueue: ref.watch(syncQueueProvider)),
 );
 // CACHE_END
 

@@ -15,7 +15,8 @@ abstract class CacheManager {
   static String cacheKey(RequestOptions options) {
     final method = options.method.toUpperCase();
     final uri = options.uri.toString();
-    final bodyHash = options.data != null ? _stableHash(options.data) : '';
+    final bodyHash =
+        options.data != null ? _stableHash(options.data as Object) : '';
     return '$method|$uri|$bodyHash';
   }
 
