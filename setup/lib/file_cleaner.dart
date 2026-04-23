@@ -124,56 +124,59 @@ class FileCleaner {
     }
   }
 
+  /// Parse a marker line to (tag, isStart) or null.
+  MapEntry<String, bool>? _parseMarker(String trimmed) {
+    if (!trimmed.startsWith('// ')) return null;
+    final rest = trimmed.substring(3);
+    if (rest.endsWith('_START')) {
+      final core = rest.substring(0, rest.length - 6);
+      final tag = core
+          .replaceFirst(RegExp(r'_DEV_DEPS$'), '')
+          .replaceFirst(RegExp(r'_DEPS$'), '');
+      return MapEntry(tag, true);
+    }
+    if (rest.endsWith('_END')) {
+      final core = rest.substring(0, rest.length - 4);
+      final tag = core
+          .replaceFirst(RegExp(r'_DEV_DEPS$'), '')
+          .replaceFirst(RegExp(r'_DEPS$'), '');
+      return MapEntry(tag, false);
+    }
+    return null;
+  }
+
   void _stripBlocksFromFile(File file) {
     final lines = file.readAsLinesSync();
-
-    // Collect all the START/END markers for remove and keep tags.
-    final removeStarts = <String>{};
-    final removeEnds = <String>{};
-    for (final tag in _removeTags) {
-      removeStarts.addAll([
-        '// ${tag}_START',
-        '// ${tag}_DEPS_START',
-        '// ${tag}_DEV_DEPS_START',
-      ]);
-      removeEnds.addAll([
-        '// ${tag}_END',
-        '// ${tag}_DEPS_END',
-        '// ${tag}_DEV_DEPS_END',
-      ]);
-    }
-
-    final keepMarkers = <String>{};
-    for (final tag in _keepTags) {
-      keepMarkers.addAll([
-        '// ${tag}_START',
-        '// ${tag}_END',
-        '// ${tag}_DEPS_START',
-        '// ${tag}_DEPS_END',
-        '// ${tag}_DEV_DEPS_START',
-        '// ${tag}_DEV_DEPS_END',
-      ]);
-    }
-
     final result = <String>[];
-    var skipping = false;
+
+    // Stack of tags currently being skipped (supports nested markers).
+    final skipStack = <String>[];
 
     for (final line in lines) {
       final trimmed = line.trim();
+      final marker = _parseMarker(trimmed);
 
-      if (removeStarts.contains(trimmed)) {
-        skipping = true;
-        continue;
+      if (marker != null) {
+        final tag = marker.key;
+        final isStart = marker.value;
+
+        if (_removeTags.contains(tag)) {
+          if (isStart) {
+            skipStack.add(tag);
+          } else if (skipStack.isNotEmpty && skipStack.last == tag) {
+            skipStack.removeLast();
+          }
+          continue;
+        }
+
+        if (_keepTags.contains(tag)) {
+          // Marker lines are always stripped; content is preserved
+          // only when not inside a remove block.
+          continue;
+        }
       }
-      if (removeEnds.contains(trimmed)) {
-        skipping = false;
-        continue;
-      }
-      if (skipping) continue;
 
-      // Strip kept-tag markers (keep content between them)
-      if (keepMarkers.contains(trimmed)) continue;
-
+      if (skipStack.isNotEmpty) continue;
       result.add(line);
     }
 
