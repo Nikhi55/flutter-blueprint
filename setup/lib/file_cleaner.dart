@@ -124,25 +124,34 @@ class FileCleaner {
     }
   }
 
-  /// Parse a marker line to (tag, isStart) or null.
-  MapEntry<String, bool>? _parseMarker(String trimmed) {
+  /// Parse a marker line to (tag, isStart, isInverted) or null.
+  /// Standard markers: `// CACHE_START` / `// CACHE_END` — kept when tag is in keepTags.
+  /// Inverted markers: `// CACHE_OFF_START` / `// CACHE_OFF_END` — kept when tag is in removeTags.
+  ({String tag, bool isStart, bool isInverted})? _parseMarker(String trimmed) {
     if (!trimmed.startsWith('// ')) return null;
     final rest = trimmed.substring(3);
-    if (rest.endsWith('_START')) {
-      final core = rest.substring(0, rest.length - 6);
-      final tag = core
-          .replaceFirst(RegExp(r'_DEV_DEPS$'), '')
-          .replaceFirst(RegExp(r'_DEPS$'), '');
-      return MapEntry(tag, true);
+
+    String? coreFromSuffix(String suffix) {
+      if (!rest.endsWith(suffix)) return null;
+      return rest.substring(0, rest.length - suffix.length);
     }
-    if (rest.endsWith('_END')) {
-      final core = rest.substring(0, rest.length - 4);
-      final tag = core
-          .replaceFirst(RegExp(r'_DEV_DEPS$'), '')
-          .replaceFirst(RegExp(r'_DEPS$'), '');
-      return MapEntry(tag, false);
-    }
-    return null;
+
+    final isStart = rest.endsWith('_START');
+    final isEnd = rest.endsWith('_END');
+    if (!isStart && !isEnd) return null;
+
+    final core = isStart
+        ? rest.substring(0, rest.length - 6)
+        : rest.substring(0, rest.length - 4);
+
+    final isInverted = core.endsWith('_OFF');
+    final coreNoOff = isInverted ? core.substring(0, core.length - 4) : core;
+
+    final tag = coreNoOff
+        .replaceFirst(RegExp(r'_DEV_DEPS$'), '')
+        .replaceFirst(RegExp(r'_DEPS$'), '');
+
+    return (tag: tag, isStart: isStart, isInverted: isInverted);
   }
 
   void _stripBlocksFromFile(File file) {
@@ -157,23 +166,31 @@ class FileCleaner {
       final marker = _parseMarker(trimmed);
 
       if (marker != null) {
-        final tag = marker.key;
-        final isStart = marker.value;
+        final tag = marker.tag;
+        final isStart = marker.isStart;
+        final isInverted = marker.isInverted;
 
-        if (_removeTags.contains(tag)) {
+        // Block is "active to skip" when:
+        //   - Standard marker + tag is in removeTags
+        //   - Inverted marker + tag is in keepTags
+        final shouldSkipThisBlock = isInverted
+            ? _keepTags.contains(tag)
+            : _removeTags.contains(tag);
+
+        if (shouldSkipThisBlock) {
+          final stackKey = isInverted ? '${tag}_OFF' : tag;
           if (isStart) {
-            skipStack.add(tag);
-          } else if (skipStack.isNotEmpty && skipStack.last == tag) {
+            skipStack.add(stackKey);
+          } else if (skipStack.isNotEmpty && skipStack.last == stackKey) {
             skipStack.removeLast();
           }
           continue;
         }
 
-        if (_keepTags.contains(tag)) {
-          // Marker lines are always stripped; content is preserved
-          // only when not inside a remove block.
-          continue;
-        }
+        // Marker line for a block we're keeping — strip the marker.
+        final isKnownTag =
+            _keepTags.contains(tag) || _removeTags.contains(tag);
+        if (isKnownTag) continue;
       }
 
       if (skipStack.isNotEmpty) continue;

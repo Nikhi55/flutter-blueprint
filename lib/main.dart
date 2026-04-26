@@ -39,14 +39,17 @@ void main() async {
 
   runApp(
     // RIVERPOD_START
+    // CACHE_START
     ProviderScope(
       overrides: [
-        // CACHE_START
         sharedPreferencesProvider.overrideWithValue(prefs),
-        // CACHE_END
       ],
       child: const App(),
     ),
+    // CACHE_END
+    // CACHE_OFF_START
+    const ProviderScope(child: App()),
+    // CACHE_OFF_END
     // RIVERPOD_END
     // BLOC_START
     const App(),
