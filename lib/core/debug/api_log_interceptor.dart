@@ -102,10 +102,10 @@ class ApiLogInterceptor extends Interceptor {
 
   void _finalize(
     RequestOptions options, {
+    required ApiLogStatus status,
     int? statusCode,
     dynamic responseBody,
     String? error,
-    required ApiLogStatus status,
   }) {
     final id = options.extra['_apiLogId'] as String?;
     final start = options.extra['_apiLogStart'] as DateTime?;

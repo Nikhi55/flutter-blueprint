@@ -11,7 +11,7 @@ class ErrorInterceptor extends Interceptor {
         throw const NetworkException(message: 'Connection timed out');
 
       case DioExceptionType.connectionError:
-        throw const NetworkException(message: 'No internet connection');
+        throw const NetworkException();
 
       case DioExceptionType.badResponse:
         final statusCode = err.response?.statusCode;

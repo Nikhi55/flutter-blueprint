@@ -5,11 +5,7 @@ class AppLogger {
   AppLogger._();
 
   static final _logger = Logger(
-    printer: PrettyPrinter(
-      methodCount: 2,
-      errorMethodCount: 8,
-      lineLength: 120,
-    ),
+    printer: PrettyPrinter(lineLength: 120),
     level: kDebugMode ? Level.debug : Level.warning,
   );
 

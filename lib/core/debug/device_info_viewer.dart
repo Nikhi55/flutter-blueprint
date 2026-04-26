@@ -17,7 +17,7 @@ class DeviceInfoViewer extends StatelessWidget {
     final locale = Localizations.maybeLocaleOf(context);
 
     final rows = <_InfoRow>[
-      _InfoRow('App name', AppConstants.appName),
+      const _InfoRow('App name', AppConstants.appName),
       _InfoRow('Environment', EnvConfig.env),
       _InfoRow('Base URL', EnvConfig.baseUrl),
       _InfoRow('Platform', _platform()),
@@ -27,12 +27,12 @@ class DeviceInfoViewer extends StatelessWidget {
       _InfoRow('Dart Version', Platform.version.split(' ').first),
       _InfoRow('Locale', locale?.toString() ?? 'unknown'),
       _InfoRow('Brightness', brightness.name),
-      _InfoRow('Push Token', 'Not configured (integrate FCM)'),
+      const _InfoRow('Push Token', 'Not configured (integrate FCM)'),
     ];
 
     return ListView.separated(
       itemCount: rows.length,
-      separatorBuilder: (_, __) => const Divider(height: 1),
+      separatorBuilder: (_, _) => const Divider(height: 1),
       itemBuilder: (_, i) => _buildRow(context, rows[i]),
     );
   }
@@ -50,7 +50,7 @@ class DeviceInfoViewer extends StatelessWidget {
   String _osVersion() {
     try {
       return Platform.operatingSystemVersion;
-    } catch (_) {
+    } on Object catch (_) {
       return 'unknown';
     }
   }

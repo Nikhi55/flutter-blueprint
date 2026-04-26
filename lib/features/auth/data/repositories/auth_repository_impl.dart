@@ -49,7 +49,7 @@ class AuthRepositoryImpl implements AuthRepository {
       return Left(Failure.server(message: e.message, statusCode: e.statusCode));
     } on AuthException catch (e) {
       return Left(Failure.auth(message: e.message));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(Failure.unknown(message: e.toString()));
     }
   }
@@ -78,7 +78,7 @@ class AuthRepositoryImpl implements AuthRepository {
       return Right(response.user.toEntity());
     } on ServerException catch (e) {
       return Left(Failure.server(message: e.message, statusCode: e.statusCode));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(Failure.unknown(message: e.toString()));
     }
   }
@@ -94,7 +94,7 @@ class AuthRepositoryImpl implements AuthRepository {
       return const Right(null);
     } on ServerException catch (e) {
       return Left(Failure.server(message: e.message, statusCode: e.statusCode));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(Failure.unknown(message: e.toString()));
     }
   }
@@ -103,7 +103,7 @@ class AuthRepositoryImpl implements AuthRepository {
   FutureVoid logout() async {
     try {
       await _remoteDataSource.logout();
-    } catch (_) {
+    } on Object catch (_) {
       // Ignore network errors during logout
     }
 
@@ -131,7 +131,7 @@ class AuthRepositoryImpl implements AuthRepository {
       return Left(Failure.server(message: e.message, statusCode: e.statusCode));
     } on AuthException catch (e) {
       return Left(Failure.auth(message: e.message));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(Failure.unknown(message: e.toString()));
     }
   }

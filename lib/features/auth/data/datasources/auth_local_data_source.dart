@@ -79,7 +79,7 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
       return UserModel.fromJson(
         jsonDecode(userJson) as Map<String, dynamic>,
       );
-    } catch (_) {
+    } on Object catch (_) {
       throw const CacheException(message: 'Failed to parse cached user');
     }
   }

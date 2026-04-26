@@ -23,7 +23,7 @@ abstract class CacheManager {
   static String _stableHash(Object data) {
     try {
       return jsonEncode(data).hashCode.toRadixString(16);
-    } catch (_) {
+    } on Object catch (_) {
       return data.toString().hashCode.toRadixString(16);
     }
   }

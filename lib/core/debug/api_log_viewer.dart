@@ -41,7 +41,7 @@ class ApiLogViewer extends StatelessWidget {
               }
               return ListView.separated(
                 itemCount: entries.length,
-                separatorBuilder: (_, __) => const Divider(height: 1),
+                separatorBuilder: (_, _) => const Divider(height: 1),
                 itemBuilder: (context, i) => _LogTile(entry: entries[i]),
               );
             },
@@ -174,7 +174,7 @@ class _LogTile extends StatelessWidget {
     if (v == null) return 'null';
     try {
       return const JsonEncoder.withIndent('  ').convert(v);
-    } catch (_) {
+    } on Object catch (_) {
       return v.toString();
     }
   }

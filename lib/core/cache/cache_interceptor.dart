@@ -47,7 +47,6 @@ class CacheInterceptor extends Interceptor {
           DioException(
             requestOptions: options,
             error: const CacheException(message: 'No cached data available'),
-            type: DioExceptionType.unknown,
           ),
         );
 
@@ -87,7 +86,7 @@ class CacheInterceptor extends Interceptor {
           body,
           maxAge: options.cacheMaxAge,
         );
-      } catch (_) {
+      } on Object catch (_) {
         // Non-JSON responses are skipped silently.
       }
     }
@@ -126,7 +125,7 @@ class CacheInterceptor extends Interceptor {
     dynamic decoded;
     try {
       decoded = jsonDecode(cachedData);
-    } catch (_) {
+    } on Object catch (_) {
       decoded = cachedData;
     }
     return Response<dynamic>(

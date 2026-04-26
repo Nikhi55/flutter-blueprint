@@ -51,7 +51,7 @@ class AuthInterceptor extends QueuedInterceptor {
 
       final response = await DioClient.createPlainDio().fetch<dynamic>(options);
       return handler.resolve(response);
-    } catch (e) {
+    } on Object catch (_) {
       // Refresh failed — clear tokens and reject
       await _secureStorage.delete(key: AppConstants.accessTokenKey);
       await _secureStorage.delete(key: AppConstants.refreshTokenKey);
@@ -95,7 +95,7 @@ class AuthInterceptor extends QueuedInterceptor {
       }
 
       _refreshCompleter!.complete();
-    } catch (e) {
+    } on Object catch (e) {
       AppLogger.error('Token refresh failed', e);
       _refreshCompleter!.completeError(e);
       rethrow;

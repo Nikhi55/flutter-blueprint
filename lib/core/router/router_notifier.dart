@@ -5,13 +5,11 @@ import 'package:flutter_blueprint/features/auth/presentation/state/riverpod/auth
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final routerNotifierProvider =
-    Provider<RouterNotifier>((ref) => RouterNotifier(ref));
+    Provider<RouterNotifier>(RouterNotifier.new);
 
 class RouterNotifier extends ChangeNotifier {
   RouterNotifier(this._ref) {
-    _ref.listen<AuthState>(authNotifierProvider, (_, __) {
-      notifyListeners();
-    });
+    _ref.listen<AuthState>(authNotifierProvider, (_, _) => notifyListeners());
   }
 
   final Ref _ref;

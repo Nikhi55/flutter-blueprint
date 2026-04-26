@@ -101,7 +101,7 @@ class _PrefsEditorState extends State<PrefsEditor> {
               ? const Center(child: Text('No keys'))
               : ListView.separated(
                   itemCount: keys.length,
-                  separatorBuilder: (_, __) => const Divider(height: 1),
+                  separatorBuilder: (_, _) => const Divider(height: 1),
                   itemBuilder: (context, i) {
                     final key = keys[i];
                     final value = _prefs!.get(key);

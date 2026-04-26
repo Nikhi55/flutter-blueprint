@@ -193,6 +193,11 @@ class FileCleaner {
       }
     }
 
-    file.writeAsStringSync(cleaned.join('\n'));
+    // Strip trailing blank lines, then add a single trailing newline
+    while (cleaned.isNotEmpty && cleaned.last.trim().isEmpty) {
+      cleaned.removeLast();
+    }
+
+    file.writeAsStringSync('${cleaned.join('\n')}\n');
   }
 }

@@ -42,7 +42,7 @@ class SyncQueue {
     try {
       final decoded = jsonDecode(raw) as List<dynamic>;
       return decoded.cast<Map<String, dynamic>>();
-    } catch (_) {
+    } on Object catch (_) {
       return [];
     }
   }
@@ -98,7 +98,7 @@ class SyncQueue {
         AppLogger.info(
           'SyncQueue: replayed ${entry['method']} ${entry['path']}',
         );
-      } catch (e) {
+      } on Object catch (e) {
         AppLogger.warning('SyncQueue: replay failed, will retry: $e');
         remaining.add(entry);
       }
