@@ -20,16 +20,16 @@ Future<void> run(HookContext context) async {
   final includeResponsive = context.vars['include_responsive'] as bool;
   final includeDebug = context.vars['include_debug'] as bool;
 
-  // Project root is `<output>/<project_name>/`.
-  final projectRoot = Directory('${Directory.current.path}/$projectName');
-  final cwd = projectRoot.path;
+  // Mason sets `Directory.current` to the output directory (where files
+  // were generated). `--output-dir` of `mason make` controls this path.
+  final cwd = Directory.current.path;
 
   // ─────────────────────────────────────────────────────────────────────────
   // 1. Delete files that don't match the selected variants.
   // ─────────────────────────────────────────────────────────────────────────
   final cleanup = context.logger.progress('Cleaning up unused files');
 
-  // State-management-specific files.
+  // Build the deletion list for files/dirs that don't match selected variants.
   final smPaths = <String>[
     if (useRiverpod) ...[
       // Riverpod chosen → remove Bloc-specific files.
@@ -40,28 +40,20 @@ Future<void> run(HookContext context) async {
     ],
     if (useBloc) ...[
       // Bloc chosen → remove Riverpod-specific files.
+      // NOTE: router_notifier.dart is the Riverpod file. The Bloc file
+      //       (router_notifier.bloc.dart) is renamed to router_notifier.dart
+      //       AFTER this deletion completes.
       'lib/core/di/providers.dart',
       'lib/core/theme/theme_provider.dart',
       'lib/core/router/router_notifier.dart',
       'lib/features/auth/presentation/state/riverpod',
     ],
+    if (!includeCache) 'lib/core/cache',
+    if (!includeResponsive) 'lib/core/responsive',
+    if (!includeDebug) 'lib/core/debug',
   ];
 
-  // Bloc variant uses `router_notifier.bloc.dart` while the brick template
-  // also has `router_notifier.dart` (Riverpod). When Bloc wins, rename the
-  // Bloc one to drop the `.bloc` infix.
-  if (useBloc) {
-    final blocNotifier = File('$cwd/lib/core/router/router_notifier.bloc.dart');
-    if (blocNotifier.existsSync()) {
-      blocNotifier.renameSync('$cwd/lib/core/router/router_notifier.dart');
-    }
-  }
-
-  // Optional feature folders.
-  if (!includeCache) smPaths.add('lib/core/cache');
-  if (!includeResponsive) smPaths.add('lib/core/responsive');
-  if (!includeDebug) smPaths.add('lib/core/debug');
-
+  // Step 1: delete unused files first.
   for (final relPath in smPaths) {
     final fullPath = '$cwd/$relPath';
     final dir = Directory(fullPath);
@@ -72,6 +64,17 @@ Future<void> run(HookContext context) async {
       file.deleteSync();
     }
   }
+
+  // Step 2: rename the Bloc router notifier to drop the `.bloc` infix.
+  // Must happen AFTER the deletion above to avoid collision with the
+  // (now-deleted) Riverpod-named file.
+  if (useBloc) {
+    final blocNotifier = File('$cwd/lib/core/router/router_notifier.bloc.dart');
+    if (blocNotifier.existsSync()) {
+      blocNotifier.renameSync('$cwd/lib/core/router/router_notifier.dart');
+    }
+  }
+
   cleanup.complete('Unused files removed');
 
   // ─────────────────────────────────────────────────────────────────────────

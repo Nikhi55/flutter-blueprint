@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 {{#use_bloc}}
-import 'package:{{project_name.snakeCase()}}/core/router/router_notifier.bloc.dart';
+import 'package:{{project_name.snakeCase()}}/core/router/router_notifier.dart';
 {{/use_bloc}}
 {{#use_riverpod}}
 import 'package:{{project_name.snakeCase()}}/core/router/router_notifier.dart';

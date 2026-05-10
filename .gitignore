@@ -1,0 +1,19 @@
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Mason
+.mason/
+
+# Build outputs
+build/
+.dart_tool/
+.flutter-plugins-dependencies
+pubspec.lock
+.metadata
+
+# OS
+.DS_Store
+
+# Generated example pubspec.lock (committed example shouldn't track lockfile)

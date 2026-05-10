@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 {{#use_bloc}}
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:{{project_name.snakeCase()}}/core/di/injection.dart';
-import 'package:{{project_name.snakeCase()}}/core/router/router_notifier.bloc.dart';
+import 'package:{{project_name.snakeCase()}}/core/router/router_notifier.dart';
 import 'package:{{project_name.snakeCase()}}/core/theme/theme_cubit.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/bloc/auth_bloc.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/bloc/auth_event.dart';

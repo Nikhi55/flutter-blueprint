@@ -27,3 +27,6 @@ linter:
     # We use logical grouping in pubspec.yaml (Routing, Networking, etc),
     # which conflicts with strict alphabetical sorting.
     sort_pub_dependencies: false
+    # Mason renders conditional imports as scattered blocks; let `dart format`
+    # handle ordering instead of failing analysis.
+    directives_ordering: false
