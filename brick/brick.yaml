@@ -1,0 +1,49 @@
+name: flutter_blueprint
+description: Production-ready Flutter starter with Clean Architecture, Riverpod or Bloc, and optional offline cache, responsive layout, and debug overlay.
+version: 1.0.0
+
+environment:
+  mason: ">=0.1.0-dev.59 <0.2.0"
+
+repository: https://github.com/Nikhi55/flutter-blueprint
+publish_to: https://registry.brickhub.dev
+
+vars:
+  project_name:
+    type: string
+    description: The Flutter project name (snake_case package name).
+    default: my_app
+    prompt: What is the project name?
+  org_name:
+    type: string
+    description: Reverse-DNS organization identifier used for Android/iOS bundle id.
+    default: com.example
+    prompt: What is the organization name (reverse-DNS)?
+  state_management:
+    type: enum
+    description: State management library to scaffold.
+    default: riverpod
+    prompt: Which state management would you like?
+    values:
+      - riverpod
+      - bloc
+  include_cache:
+    type: boolean
+    description: Include offline cache layer (cache manager, cache interceptor, sync queue).
+    default: true
+    prompt: Include offline cache?
+  include_responsive:
+    type: boolean
+    description: Include responsive layout helpers (breakpoints, adaptive layout).
+    default: true
+    prompt: Include responsive layout helpers?
+  include_debug:
+    type: boolean
+    description: Include in-app debug overlay (api log viewer, prefs editor).
+    default: true
+    prompt: Include debug overlay?
+  base_url:
+    type: string
+    description: API base URL written to .env files.
+    default: https://api.example.com
+    prompt: API base URL?
