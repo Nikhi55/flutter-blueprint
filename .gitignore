@@ -1,53 +1,19 @@
-# Miscellaneous
-*.class
-*.log
-*.pyc
-*.swp
-.DS_Store
-.atom/
-.build/
-.buildlog/
-.history
-.svn/
-.swiftpm/
-migrate_working_dir/
-
-# IntelliJ related
-*.iml
-*.ipr
-*.iws
+# IDE
 .idea/
+*.iml
+.vscode/
 
-# VS Code
-#.vscode/
+# Mason
+.mason/
 
-# Flutter/Dart/Pub related
-**/doc/api/
-**/ios/Flutter/.last_build_id
+# Build outputs
+build/
 .dart_tool/
 .flutter-plugins-dependencies
-.pub-cache/
-.pub/
-/build/
-/coverage/
+pubspec.lock
+.metadata
 
-# Symbolication related
-app.*.symbols
+# OS
+.DS_Store
 
-# Obfuscation related
-app.*.map.json
-
-# Android Studio
-/android/app/debug
-/android/app/profile
-/android/app/release
-
-# Environment files (keep .env.example)
-.env.dev
-.env.staging
-.env.prod
-
-# Generated files
-*.g.dart
-*.freezed.dart
-*.config.dart
+# Generated example pubspec.lock (committed example shouldn't track lockfile)
