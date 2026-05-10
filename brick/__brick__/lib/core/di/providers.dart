@@ -1,11 +1,10 @@
-// RIVERPOD_FILE
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
-// CACHE_START
+{{#include_cache}}
 import 'package:{{project_name.snakeCase()}}/core/cache/cache_interceptor.dart';
 import 'package:{{project_name.snakeCase()}}/core/cache/cache_manager.dart';
 import 'package:{{project_name.snakeCase()}}/core/cache/sync_queue.dart';
-// CACHE_END
+{{/include_cache}}
 import 'package:{{project_name.snakeCase()}}/core/network/auth_interceptor.dart';
 import 'package:{{project_name.snakeCase()}}/core/network/dio_client.dart';
 import 'package:{{project_name.snakeCase()}}/core/network/network_info.dart';
@@ -20,9 +19,9 @@ import 'package:{{project_name.snakeCase()}}/features/auth/domain/usecases/logou
 import 'package:{{project_name.snakeCase()}}/features/auth/domain/usecases/signup_usecase.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-// CACHE_START
+{{#include_cache}}
 import 'package:shared_preferences/shared_preferences.dart';
-// CACHE_END
+{{/include_cache}}
 
 // External
 final secureStorageProvider = Provider<FlutterSecureStorage>(
@@ -33,7 +32,7 @@ final connectivityProvider = Provider<Connectivity>(
   (ref) => Connectivity(),
 );
 
-// CACHE_START
+{{#include_cache}}
 /// Must be overridden in main.dart with the resolved SharedPreferences instance.
 /// Example: ProviderScope(overrides: [sharedPreferencesProvider.overrideWithValue(prefs)])
 final sharedPreferencesProvider = Provider<SharedPreferences>(
@@ -61,7 +60,7 @@ final syncQueueProvider = Provider<SyncQueue>(
 final syncQueueInterceptorProvider = Provider<SyncQueueInterceptor>(
   (ref) => SyncQueueInterceptor(syncQueue: ref.watch(syncQueueProvider)),
 );
-// CACHE_END
+{{/include_cache}}
 
 // Core - Network
 final authInterceptorProvider = Provider<AuthInterceptor>(
@@ -75,10 +74,10 @@ final networkInfoProvider = Provider<NetworkInfo>(
 final dioProvider = Provider<Dio>(
   (ref) => DioClient.createDio(
     authInterceptor: ref.watch(authInterceptorProvider),
-    // CACHE_START
+{{#include_cache}}
     cacheInterceptor: ref.watch(cacheInterceptorProvider),
     syncQueueInterceptor: ref.watch(syncQueueInterceptorProvider),
-    // CACHE_END
+{{/include_cache}}
   ),
 );
 

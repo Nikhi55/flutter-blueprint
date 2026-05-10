@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-// BLOC_START
+{{#use_bloc}}
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/bloc/auth_bloc.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/bloc/auth_event.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/bloc/auth_state.dart'
     as bloc_state;
-// BLOC_END
-// RIVERPOD_START
+{{/use_bloc}}
+{{#use_riverpod}}
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/riverpod/auth_notifier.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/riverpod/auth_state.dart'
     as riverpod_state;
-// RIVERPOD_END
+{{/use_riverpod}}
 import 'package:{{project_name.snakeCase()}}/core/router/route_names.dart';
 import 'package:{{project_name.snakeCase()}}/core/utils/extensions/context_extensions.dart';
 import 'package:{{project_name.snakeCase()}}/core/utils/validators.dart';
@@ -19,7 +19,7 @@ import 'package:{{project_name.snakeCase()}}/features/auth/presentation/widgets/
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/widgets/auth_text_field.dart';
 import 'package:go_router/go_router.dart';
 
-// RIVERPOD_START
+{{#use_riverpod}}
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
 
@@ -28,8 +28,8 @@ class LoginPage extends ConsumerStatefulWidget {
 }
 
 class _LoginPageState extends ConsumerState<LoginPage> {
-// RIVERPOD_END
-// BLOC_START
+{{/use_riverpod}}
+{{#use_bloc}}
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
@@ -38,7 +38,7 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-// BLOC_END
+{{/use_bloc}}
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -54,25 +54,25 @@ class _LoginPageState extends State<LoginPage> {
   void _onLogin() {
     if (!_formKey.currentState!.validate()) return;
 
-    // RIVERPOD_START
+{{#use_riverpod}}
     ref.read(authNotifierProvider.notifier).login(
           email: _emailController.text.trim(),
           password: _passwordController.text,
         );
-    // RIVERPOD_END
-    // BLOC_START
+{{/use_riverpod}}
+{{#use_bloc}}
     context.read<AuthBloc>().add(
           AuthEvent.login(
             email: _emailController.text.trim(),
             password: _passwordController.text,
           ),
         );
-    // BLOC_END
+{{/use_bloc}}
   }
 
   @override
   Widget build(BuildContext context) {
-    // RIVERPOD_START
+{{#use_riverpod}}
     final authState = ref.watch(authNotifierProvider);
     final isLoading = authState is riverpod_state.AuthLoading;
 
@@ -81,7 +81,7 @@ class _LoginPageState extends State<LoginPage> {
         context.showSnackBar(state.message, isError: true);
       }
     });
-    // RIVERPOD_END
+{{/use_riverpod}}
 
     return Scaffold(
       body: SafeArea(
@@ -89,7 +89,7 @@ class _LoginPageState extends State<LoginPage> {
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
             child:
-            // BLOC_START
+{{#use_bloc}}
             BlocConsumer<AuthBloc, bloc_state.AuthState>(
               listener: (context, state) {
                 if (state is bloc_state.AuthError) {
@@ -99,7 +99,7 @@ class _LoginPageState extends State<LoginPage> {
               builder: (context, state) {
                 final isLoading = state is bloc_state.AuthLoading;
                 return
-            // BLOC_END
+{{/use_bloc}}
                 Form(
                   key: _formKey,
                   child: Column(
@@ -190,11 +190,11 @@ class _LoginPageState extends State<LoginPage> {
                     ],
                   ),
                 )
-            // BLOC_START
+{{#use_bloc}}
                 ;
               },
             )
-            // BLOC_END
+{{/use_bloc}}
             ,
           ),
         ),

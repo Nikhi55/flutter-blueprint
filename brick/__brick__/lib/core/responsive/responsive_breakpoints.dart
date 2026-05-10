@@ -1,4 +1,3 @@
-// RESPONSIVE_FILE
 enum DeviceType { mobile, tablet, desktop }
 
 class ResponsiveBreakpoints {

@@ -1,4 +1,3 @@
-// RESPONSIVE_FILE
 import 'package:flutter/widgets.dart';
 import 'package:{{project_name.snakeCase()}}/core/responsive/responsive_breakpoints.dart';
 

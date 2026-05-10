@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-// RESPONSIVE_START
+{{#include_responsive}}
 import 'package:{{project_name.snakeCase()}}/core/responsive/responsive_breakpoints.dart';
 import 'package:{{project_name.snakeCase()}}/core/responsive/responsive_value.dart';
-// RESPONSIVE_END
+{{/include_responsive}}
 
 extension BuildContextX on BuildContext {
   ThemeData get theme => Theme.of(this);
@@ -29,7 +29,7 @@ extension BuildContextX on BuildContext {
     );
   }
 
-  // RESPONSIVE_START
+{{#include_responsive}}
   bool get isMobile => ResponsiveBreakpoints.isMobile(screenWidth);
   bool get isTablet => ResponsiveBreakpoints.isTablet(screenWidth);
   bool get isDesktop => ResponsiveBreakpoints.isDesktop(screenWidth);
@@ -39,5 +39,5 @@ extension BuildContextX on BuildContext {
     return ResponsiveValue<T>(mobile: mobile, tablet: tablet, desktop: desktop)
         .resolve(screenWidth);
   }
-  // RESPONSIVE_END
+{{/include_responsive}}
 }

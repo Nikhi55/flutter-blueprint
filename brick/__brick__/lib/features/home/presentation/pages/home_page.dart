@@ -1,22 +1,22 @@
 import 'package:flutter/material.dart';
-// BLOC_START
+{{#use_bloc}}
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:{{project_name.snakeCase()}}/core/theme/theme_cubit.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/bloc/auth_bloc.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/bloc/auth_event.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/bloc/auth_state.dart'
     as bloc_state;
-// BLOC_END
-// RIVERPOD_START
+{{/use_bloc}}
+{{#use_riverpod}}
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:{{project_name.snakeCase()}}/core/theme/theme_provider.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/riverpod/auth_notifier.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/riverpod/auth_state.dart'
     as riverpod_state;
-// RIVERPOD_END
+{{/use_riverpod}}
 import 'package:{{project_name.snakeCase()}}/core/utils/extensions/context_extensions.dart';
 
-// RIVERPOD_START
+{{#use_riverpod}}
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
@@ -66,8 +66,8 @@ class HomePage extends ConsumerWidget {
     );
   }
 }
-// RIVERPOD_END
-// BLOC_START
+{{/use_riverpod}}
+{{#use_bloc}}
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -120,4 +120,4 @@ class HomePage extends StatelessWidget {
     );
   }
 }
-// BLOC_END
+{{/use_bloc}}

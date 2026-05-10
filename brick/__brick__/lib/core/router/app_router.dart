@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-// BLOC_START
+{{#use_bloc}}
 import 'package:{{project_name.snakeCase()}}/core/router/router_notifier.bloc.dart';
-// BLOC_END
-// RIVERPOD_START
+{{/use_bloc}}
+{{#use_riverpod}}
 import 'package:{{project_name.snakeCase()}}/core/router/router_notifier.dart';
-// RIVERPOD_END
+{{/use_riverpod}}
 import 'package:{{project_name.snakeCase()}}/core/router/route_names.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/pages/forgot_password_page.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/pages/login_page.dart';

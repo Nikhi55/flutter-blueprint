@@ -1,13 +1,13 @@
 import 'package:dio/dio.dart';
-// CACHE_START
+{{#include_cache}}
 import 'package:{{project_name.snakeCase()}}/core/cache/cache_interceptor.dart';
 import 'package:{{project_name.snakeCase()}}/core/cache/sync_queue.dart';
-// CACHE_END
+{{/include_cache}}
 import 'package:{{project_name.snakeCase()}}/core/constants/api_constants.dart';
-// DEBUG_START
+{{#include_debug}}
 import 'package:flutter/foundation.dart';
 import 'package:{{project_name.snakeCase()}}/core/debug/api_log_interceptor.dart';
-// DEBUG_END
+{{/include_debug}}
 import 'package:{{project_name.snakeCase()}}/core/network/api_interceptor.dart';
 import 'package:{{project_name.snakeCase()}}/core/network/auth_interceptor.dart';
 import 'package:{{project_name.snakeCase()}}/core/network/error_interceptor.dart';
@@ -17,10 +17,10 @@ class DioClient {
 
   static Dio createDio({
     required AuthInterceptor authInterceptor,
-    // CACHE_START
+{{#include_cache}}
     CacheInterceptor? cacheInterceptor,
     SyncQueueInterceptor? syncQueueInterceptor,
-    // CACHE_END
+{{/include_cache}}
   }) {
     final dio = Dio(
       BaseOptions(
@@ -36,23 +36,23 @@ class DioClient {
     );
 
     dio.interceptors.add(ApiInterceptor());
-    // CACHE_START
+{{#include_cache}}
     if (cacheInterceptor != null) {
       dio.interceptors.add(cacheInterceptor);
     }
-    // CACHE_END
+{{/include_cache}}
     dio.interceptors.add(authInterceptor);
     dio.interceptors.add(ErrorInterceptor());
-    // CACHE_START
+{{#include_cache}}
     if (syncQueueInterceptor != null) {
       dio.interceptors.add(syncQueueInterceptor);
     }
-    // CACHE_END
-    // DEBUG_START
+{{/include_cache}}
+{{#include_debug}}
     if (kDebugMode) {
       dio.interceptors.add(ApiLogInterceptor());
     }
-    // DEBUG_END
+{{/include_debug}}
 
     return dio;
   }

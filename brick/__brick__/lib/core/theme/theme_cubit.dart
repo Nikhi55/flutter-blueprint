@@ -1,4 +1,3 @@
-// BLOC_FILE
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:{{project_name.snakeCase()}}/core/constants/app_constants.dart';

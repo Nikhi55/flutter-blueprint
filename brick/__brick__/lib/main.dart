@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
-// BLOC_START
+{{#use_bloc}}
 import 'package:{{project_name.snakeCase()}}/core/di/injection.dart';
-// BLOC_END
-// RIVERPOD_START
-// CACHE_START
+{{/use_bloc}}
+{{#use_riverpod}}
+{{#include_cache}}
 import 'package:{{project_name.snakeCase()}}/core/di/providers.dart';
-// CACHE_END
+{{/include_cache}}
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-// CACHE_START
+{{#include_cache}}
 import 'package:shared_preferences/shared_preferences.dart';
-// CACHE_END
-// RIVERPOD_END
+{{/include_cache}}
+{{/use_riverpod}}
 import 'package:{{project_name.snakeCase()}}/app.dart';
 import 'package:{{project_name.snakeCase()}}/core/env/env_config.dart';
 import 'package:{{project_name.snakeCase()}}/core/error/crash_reporter.dart';
@@ -26,33 +26,33 @@ void main() async {
   final crashReporter = NoOpCrashReporter();
   setupErrorHandling(crashReporter);
 
-  // BLOC_START
+{{#use_bloc}}
   // Initialize dependency injection
   await configureDependencies();
-  // BLOC_END
+{{/use_bloc}}
 
-  // RIVERPOD_START
-  // CACHE_START
+{{#use_riverpod}}
+{{#include_cache}}
   final prefs = await SharedPreferences.getInstance();
-  // CACHE_END
-  // RIVERPOD_END
+{{/include_cache}}
+{{/use_riverpod}}
 
   runApp(
-    // RIVERPOD_START
-    // CACHE_START
+{{#use_riverpod}}
+{{#include_cache}}
     ProviderScope(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
       ],
       child: const App(),
     ),
-    // CACHE_END
-    // CACHE_OFF_START
+{{/include_cache}}
+{{^include_cache}}
     const ProviderScope(child: App()),
-    // CACHE_OFF_END
-    // RIVERPOD_END
-    // BLOC_START
+{{/include_cache}}
+{{/use_riverpod}}
+{{#use_bloc}}
     const App(),
-    // BLOC_END
+{{/use_bloc}}
   );
 }

@@ -1,11 +1,10 @@
-// BLOC_FILE
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
-// CACHE_START
+{{#include_cache}}
 import 'package:{{project_name.snakeCase()}}/core/cache/cache_interceptor.dart';
 import 'package:{{project_name.snakeCase()}}/core/cache/cache_manager.dart';
 import 'package:{{project_name.snakeCase()}}/core/cache/sync_queue.dart';
-// CACHE_END
+{{/include_cache}}
 import 'package:{{project_name.snakeCase()}}/core/network/auth_interceptor.dart';
 import 'package:{{project_name.snakeCase()}}/core/network/dio_client.dart';
 import 'package:{{project_name.snakeCase()}}/core/network/network_info.dart';
@@ -22,9 +21,9 @@ import 'package:{{project_name.snakeCase()}}/features/auth/domain/usecases/signu
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/bloc/auth_bloc.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
-// CACHE_START
+{{#include_cache}}
 import 'package:shared_preferences/shared_preferences.dart';
-// CACHE_END
+{{/include_cache}}
 
 final GetIt sl = GetIt.instance;
 
@@ -35,7 +34,7 @@ Future<void> configureDependencies() async {
   );
   sl.registerLazySingleton<Connectivity>(Connectivity.new);
 
-  // CACHE_START
+{{#include_cache}}
   // SharedPreferences (async singleton)
   final prefs = await SharedPreferences.getInstance();
   sl.registerSingleton<SharedPreferences>(prefs);
@@ -44,7 +43,7 @@ Future<void> configureDependencies() async {
   sl.registerLazySingleton<CacheManager>(
     () => SharedPrefsCacheManager(prefs: sl()),
   );
-  // CACHE_END
+{{/include_cache}}
 
   // Core
   sl.registerLazySingleton<NetworkInfo>(
@@ -54,7 +53,7 @@ Future<void> configureDependencies() async {
     () => AuthInterceptor(secureStorage: sl()),
   );
 
-  // CACHE_START
+{{#include_cache}}
   sl.registerLazySingleton<CacheInterceptor>(
     () => CacheInterceptor(cacheManager: sl(), networkInfo: sl()),
   );
@@ -64,15 +63,15 @@ Future<void> configureDependencies() async {
   sl.registerLazySingleton<SyncQueueInterceptor>(
     () => SyncQueueInterceptor(syncQueue: sl()),
   );
-  // CACHE_END
+{{/include_cache}}
 
   sl.registerLazySingleton<Dio>(
     () => DioClient.createDio(
       authInterceptor: sl(),
-      // CACHE_START
+{{#include_cache}}
       cacheInterceptor: sl(),
       syncQueueInterceptor: sl(),
-      // CACHE_END
+{{/include_cache}}
     ),
   );
 

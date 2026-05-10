@@ -1,4 +1,3 @@
-// DEBUG_FILE
 import 'package:flutter/material.dart';
 import 'package:{{project_name.snakeCase()}}/core/debug/api_log_viewer.dart';
 import 'package:{{project_name.snakeCase()}}/core/debug/device_info_viewer.dart';

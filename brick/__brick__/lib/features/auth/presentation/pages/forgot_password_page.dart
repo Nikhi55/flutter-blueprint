@@ -1,23 +1,23 @@
 import 'package:flutter/material.dart';
-// BLOC_START
+{{#use_bloc}}
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/bloc/auth_bloc.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/bloc/auth_event.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/bloc/auth_state.dart'
     as bloc_state;
-// BLOC_END
-// RIVERPOD_START
+{{/use_bloc}}
+{{#use_riverpod}}
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/riverpod/auth_notifier.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/riverpod/auth_state.dart'
     as riverpod_state;
-// RIVERPOD_END
+{{/use_riverpod}}
 import 'package:{{project_name.snakeCase()}}/core/utils/extensions/context_extensions.dart';
 import 'package:{{project_name.snakeCase()}}/core/utils/validators.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/widgets/auth_button.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/widgets/auth_text_field.dart';
 
-// RIVERPOD_START
+{{#use_riverpod}}
 class ForgotPasswordPage extends ConsumerStatefulWidget {
   const ForgotPasswordPage({super.key});
 
@@ -27,8 +27,8 @@ class ForgotPasswordPage extends ConsumerStatefulWidget {
 }
 
 class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
-// RIVERPOD_END
-// BLOC_START
+{{/use_riverpod}}
+{{#use_bloc}}
 class ForgotPasswordPage extends StatefulWidget {
   const ForgotPasswordPage({super.key});
 
@@ -37,7 +37,7 @@ class ForgotPasswordPage extends StatefulWidget {
 }
 
 class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
-// BLOC_END
+{{/use_bloc}}
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
 
@@ -50,21 +50,21 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
   void _onSubmit() {
     if (!_formKey.currentState!.validate()) return;
 
-    // RIVERPOD_START
+{{#use_riverpod}}
     ref.read(authNotifierProvider.notifier).forgotPassword(
           email: _emailController.text.trim(),
         );
-    // RIVERPOD_END
-    // BLOC_START
+{{/use_riverpod}}
+{{#use_bloc}}
     context.read<AuthBloc>().add(
           AuthEvent.forgotPassword(email: _emailController.text.trim()),
         );
-    // BLOC_END
+{{/use_bloc}}
   }
 
   @override
   Widget build(BuildContext context) {
-    // RIVERPOD_START
+{{#use_riverpod}}
     final authState = ref.watch(authNotifierProvider);
     final isLoading = authState is riverpod_state.AuthLoading;
 
@@ -77,7 +77,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
         Navigator.pop(context);
       }
     });
-    // RIVERPOD_END
+{{/use_riverpod}}
 
     return Scaffold(
       appBar: AppBar(title: const Text('Forgot Password')),
@@ -85,7 +85,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
         child: Padding(
           padding: const EdgeInsets.all(24),
           child:
-          // BLOC_START
+{{#use_bloc}}
           BlocConsumer<AuthBloc, bloc_state.AuthState>(
             listener: (context, state) {
               if (state is bloc_state.AuthError) {
@@ -99,7 +99,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
             builder: (context, state) {
               final isLoading = state is bloc_state.AuthLoading;
               return
-          // BLOC_END
+{{/use_bloc}}
               Form(
                 key: _formKey,
                 child: Column(
@@ -140,11 +140,11 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                   ],
                 ),
               )
-          // BLOC_START
+{{#use_bloc}}
               ;
             },
           )
-          // BLOC_END
+{{/use_bloc}}
           ,
         ),
       ),

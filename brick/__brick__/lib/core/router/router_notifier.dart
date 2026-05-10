@@ -1,4 +1,3 @@
-// RIVERPOD_FILE
 import 'package:flutter/foundation.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/riverpod/auth_notifier.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/riverpod/auth_state.dart';

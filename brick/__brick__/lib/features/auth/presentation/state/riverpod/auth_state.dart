@@ -1,4 +1,3 @@
-// RIVERPOD_FILE
 import 'package:{{project_name.snakeCase()}}/features/auth/domain/entities/user.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 

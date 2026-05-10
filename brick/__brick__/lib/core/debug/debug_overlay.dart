@@ -1,4 +1,3 @@
-// DEBUG_FILE
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:{{project_name.snakeCase()}}/core/debug/debug_panel.dart';

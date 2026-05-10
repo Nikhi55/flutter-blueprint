@@ -1,26 +1,26 @@
 import 'package:flutter/material.dart';
-// BLOC_START
+{{#use_bloc}}
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:{{project_name.snakeCase()}}/core/di/injection.dart';
 import 'package:{{project_name.snakeCase()}}/core/router/router_notifier.bloc.dart';
 import 'package:{{project_name.snakeCase()}}/core/theme/theme_cubit.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/bloc/auth_bloc.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/bloc/auth_event.dart';
-// BLOC_END
-// RIVERPOD_START
+{{/use_bloc}}
+{{#use_riverpod}}
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:{{project_name.snakeCase()}}/core/router/router_notifier.dart';
 import 'package:{{project_name.snakeCase()}}/core/theme/theme_provider.dart';
 import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/riverpod/auth_notifier.dart';
-// RIVERPOD_END
+{{/use_riverpod}}
 import 'package:{{project_name.snakeCase()}}/core/constants/app_constants.dart';
-// DEBUG_START
+{{#include_debug}}
 import 'package:{{project_name.snakeCase()}}/core/debug/debug_overlay.dart';
-// DEBUG_END
+{{/include_debug}}
 import 'package:{{project_name.snakeCase()}}/core/router/app_router.dart';
 import 'package:{{project_name.snakeCase()}}/core/theme/app_theme.dart';
 
-// RIVERPOD_START
+{{#use_riverpod}}
 class App extends ConsumerStatefulWidget {
   const App({super.key});
 
@@ -54,16 +54,16 @@ class _AppState extends ConsumerState<App> {
       darkTheme: AppTheme.dark(),
       themeMode: themeMode,
       routerConfig: _appRouter.router,
-      // DEBUG_START
+{{#include_debug}}
       builder: (context, child) => DebugOverlay(
         child: child ?? const SizedBox.shrink(),
       ),
-      // DEBUG_END
+{{/include_debug}}
     );
   }
 }
-// RIVERPOD_END
-// BLOC_START
+{{/use_riverpod}}
+{{#use_bloc}}
 class App extends StatefulWidget {
   const App({super.key});
 
@@ -114,15 +114,15 @@ class _AppState extends State<App> {
             darkTheme: AppTheme.dark(),
             themeMode: themeMode,
             routerConfig: _appRouter.router,
-            // DEBUG_START
+{{#include_debug}}
             builder: (context, child) => DebugOverlay(
               child: child ?? const SizedBox.shrink(),
             ),
-            // DEBUG_END
+{{/include_debug}}
           );
         },
       ),
     );
   }
 }
-// BLOC_END
+{{/use_bloc}}

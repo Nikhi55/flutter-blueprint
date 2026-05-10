@@ -7,11 +7,10 @@ analyzer:
     - "**/*.g.dart"
     - "**/*.freezed.dart"
     - "**/*.config.dart"
-    - "setup/**"
 
 linter:
   rules:
-    # Don't require API docs on every public symbol — boilerplate is self-evident.
+    # Don't require API docs on every public symbol.
     public_member_api_docs: false
     # 80-char line limit is too restrictive; modern editors handle long lines.
     lines_longer_than_80_chars: false
@@ -28,6 +27,3 @@ linter:
     # We use logical grouping in pubspec.yaml (Routing, Networking, etc),
     # which conflicts with strict alphabetical sorting.
     sort_pub_dependencies: false
-    # Comment-block markers (// BLOC_START etc) intentionally interleave imports;
-    # the CLI strips one branch on setup. Auto-sorting would break the markers.
-    directives_ordering: false
