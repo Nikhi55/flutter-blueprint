@@ -10,10 +10,12 @@
 build/
 .dart_tool/
 .flutter-plugins-dependencies
-pubspec.lock
 .metadata
 
 # OS
 .DS_Store
 
-# Generated example pubspec.lock (committed example shouldn't track lockfile)
+# Generated example pubspec.lock (regenerated on each `mason make` run)
+example/pubspec.lock
+example/.dart_tool/
+example/build/

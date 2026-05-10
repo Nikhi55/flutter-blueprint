@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.0 (Stabilization)
+
+- **CI matrix**: GitHub Actions now runs the full 16-scenario brick generation matrix on every PR (2 state mgmt × 2 cache × 2 responsive × 2 debug). Each scenario verifies `mason make` + `flutter pub get` + `build_runner` + `flutter analyze` + `flutter test`.
+- **APK build smoke**: One representative scenario also runs `flutter build apk --debug` so build-time issues surface in CI.
+- **Generated projects ship with tests**: `validators_test.dart`, `login_usecase_test.dart`, and a `widget_test.dart` smoke test now ship in every generated project's `test/` directory.
+- **Local test scripts**: `scripts/test_scenario.sh` and `scripts/test_all_scenarios.sh` for running the matrix locally before pushing.
+- **Email validator improvements**: now accepts plus-aliases (`user+tag@domain.com`) and longer TLDs (`.engineer`, `.company`).
+- **Contributor docs**: `CONTRIBUTING.md` covers local setup, testing flow, and PR process. PR template added.
+
 ## 2.0.0 (Mason brick)
 
 - Converted from a clone-and-run project into a Mason brick.

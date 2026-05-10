@@ -9,7 +9,7 @@ extension StringX on String {
   }
 
   bool get isValidEmail {
-    return RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(this);
+    return RegExp(r'^[\w.+-]+@([\w-]+\.)+[\w-]{2,}$').hasMatch(this);
   }
 
   bool get isValidUrl {
