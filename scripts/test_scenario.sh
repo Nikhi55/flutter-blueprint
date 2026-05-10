@@ -118,13 +118,16 @@ bricks:
   flutter_blueprint:
     path: $BRICK_PATH
 EOF
-mason init >/dev/null 2>&1 || true   # idempotent
+mason init > "$WORK_DIR/mason_init.log" 2>&1 || true   # idempotent
 cat > "$WORK_DIR/mason.yaml" <<EOF
 bricks:
   flutter_blueprint:
     path: $BRICK_PATH
 EOF
-mason get >/dev/null 2>&1 || fail "mason get failed" 1
+if ! mason get > "$WORK_DIR/mason_get.log" 2>&1; then
+  cat "$WORK_DIR/mason_get.log"
+  fail "mason get failed" 1
+fi
 
 # Run mason WITH hooks (pre_gen derives use_bloc/use_riverpod, post_gen
 # performs file cleanup, pub get, build_runner, format).
