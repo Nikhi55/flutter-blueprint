@@ -1,0 +1,27 @@
+version: 2
+
+updates:
+  # GitHub Actions versions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "ci"
+
+  # Mason hook deps
+  - package-ecosystem: "pub"
+    directory: "/brick/hooks"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "deps(hooks)"
+
+  # The example app pubspec — exposes drift in template deps too,
+  # since example is regenerated from the template.
+  - package-ecosystem: "pub"
+    directory: "/example"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "deps(example)"

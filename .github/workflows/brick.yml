@@ -1,0 +1,117 @@
+name: Brick CI
+
+# Run on every push and PR. Manual trigger via "Run workflow" button.
+on:
+  push:
+    branches: [main, ci-matrix]
+    paths:
+      - 'brick/**'
+      - 'scripts/**'
+      - '.github/workflows/brick.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'brick/**'
+      - 'scripts/**'
+      - '.github/workflows/brick.yml'
+  workflow_dispatch:
+
+# One workflow per PR; new pushes cancel old runs.
+concurrency:
+  group: brick-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ─────────────────────────────────────────────────────────────────────────
+  # Stage 1 — Quick lint of brick scaffolding (catches yaml/script errors fast)
+  # ─────────────────────────────────────────────────────────────────────────
+  lint:
+    name: Brick lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate brick.yaml
+        run: |
+          # Mason will reject malformed brick.yaml when we run mason get later;
+          # here we just sanity-check it's valid YAML.
+          python3 -c "import yaml; yaml.safe_load(open('brick/brick.yaml'))"
+      - name: Shellcheck scripts
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y shellcheck
+          shellcheck scripts/test_scenario.sh scripts/test_all_scenarios.sh
+      - name: Validate hook Dart syntax
+        uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: |
+          cd brick/hooks
+          dart pub get
+          dart analyze --fatal-warnings
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # Stage 2 — Full 16-scenario matrix
+  #   Each combination of state_management × cache × responsive × debug
+  #   runs as its own job in parallel.
+  # ─────────────────────────────────────────────────────────────────────────
+  matrix:
+    name: ${{ matrix.state_management }} c=${{ matrix.cache }} r=${{ matrix.responsive }} d=${{ matrix.debug }}
+    needs: lint
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        state_management: [riverpod, bloc]
+        cache: [true, false]
+        responsive: [true, false]
+        debug: [true, false]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install Mason CLI
+        run: dart pub global activate mason_cli
+      - name: Add ~/.pub-cache/bin to PATH
+        run: echo "$HOME/.pub-cache/bin" >> $GITHUB_PATH
+      - name: Run scenario
+        run: |
+          scripts/test_scenario.sh \
+            --state-management ${{ matrix.state_management }} \
+            --include-cache ${{ matrix.cache }} \
+            --include-responsive ${{ matrix.responsive }} \
+            --include-debug ${{ matrix.debug }}
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # Stage 3 — One representative scenario also verified to BUILD an APK.
+  #   Catches build-time issues that pass `flutter analyze`.
+  # ─────────────────────────────────────────────────────────────────────────
+  build_apk:
+    name: Build APK (Riverpod + all features)
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install Mason CLI
+        run: dart pub global activate mason_cli
+      - name: Add ~/.pub-cache/bin to PATH
+        run: echo "$HOME/.pub-cache/bin" >> $GITHUB_PATH
+      - name: Generate + build APK
+        run: |
+          scripts/test_scenario.sh \
+            --state-management riverpod \
+            --include-cache true \
+            --include-responsive true \
+            --include-debug true \
+            --build-apk

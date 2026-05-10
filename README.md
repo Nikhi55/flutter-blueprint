@@ -1,8 +1,12 @@
 # Flutter Blueprint
 
+[![Brick CI](https://github.com/Nikhi55/flutter-blueprint/actions/workflows/brick.yml/badge.svg)](https://github.com/Nikhi55/flutter-blueprint/actions/workflows/brick.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Mason](https://img.shields.io/badge/Powered%20by-Mason-blue)](https://pub.dev/packages/mason_cli)
+
 A production-ready Flutter starter, available as a **Mason brick**. Generates a project with Clean Architecture, your choice of Riverpod or Bloc, and optional offline cache, responsive layout, and debug overlay.
 
-> **v2.0.0** ships as a Mason brick (zero IDE errors on first clone). The original CLI-based v1 is preserved at the [`v1.0.0` tag](https://github.com/Nikhi55/flutter-blueprint/releases/tag/v1.0.0).
+> **v2.x** ships as a Mason brick (zero IDE errors on first clone). The original CLI-based v1 is preserved at the [`v1.0.0` tag](https://github.com/Nikhi55/flutter-blueprint/releases/tag/v1.0.0).
 
 ## Quick Start
 

@@ -1,3 +1,9 @@
+# 1.1.0
+
+- Generated projects now ship with a starter test suite (`Validators`, `LoginUsecase`, smoke widget test).
+- Email validator now accepts plus-aliases (e.g. `user+tag@example.com`).
+- Tighter email regex: `{2,}` TLDs (was `{2,4}`) so `.engineer`, `.company`, etc. validate.
+
 # 1.0.0
 
 - Initial release of the flutter_blueprint Mason brick.
