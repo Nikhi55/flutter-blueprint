@@ -2,8 +2,8 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter_blueprint/features/auth/presentation/state/bloc/auth_bloc.dart';
-import 'package:flutter_blueprint/features/auth/presentation/state/bloc/auth_state.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/bloc/auth_bloc.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/bloc/auth_state.dart';
 
 class RouterNotifier extends ChangeNotifier {
   RouterNotifier({required AuthBloc authBloc}) : _authBloc = authBloc {

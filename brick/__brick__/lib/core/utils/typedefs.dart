@@ -1,5 +1,5 @@
 import 'package:dartz/dartz.dart';
-import 'package:flutter_blueprint/core/error/failures.dart';
+import 'package:{{project_name.snakeCase()}}/core/error/failures.dart';
 
 typedef EitherFailure<T> = Either<Failure, T>;
 typedef FutureEither<T> = Future<EitherFailure<T>>;

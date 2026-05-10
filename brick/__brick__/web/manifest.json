@@ -1,6 +1,6 @@
 {
-    "name": "flutter_blueprint",
-    "short_name": "flutter_blueprint",
+    "name": "{{project_name.snakeCase()}}",
+    "short_name": "{{project_name.snakeCase()}}",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

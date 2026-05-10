@@ -1,6 +1,6 @@
 // RESPONSIVE_FILE
 import 'package:flutter/material.dart';
-import 'package:flutter_blueprint/core/responsive/responsive_breakpoints.dart';
+import 'package:{{project_name.snakeCase()}}/core/responsive/responsive_breakpoints.dart';
 
 class AdaptiveDestination {
   const AdaptiveDestination({

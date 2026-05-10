@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 // BLOC_START
-import 'package:flutter_blueprint/core/router/router_notifier.bloc.dart';
+import 'package:{{project_name.snakeCase()}}/core/router/router_notifier.bloc.dart';
 // BLOC_END
 // RIVERPOD_START
-import 'package:flutter_blueprint/core/router/router_notifier.dart';
+import 'package:{{project_name.snakeCase()}}/core/router/router_notifier.dart';
 // RIVERPOD_END
-import 'package:flutter_blueprint/core/router/route_names.dart';
-import 'package:flutter_blueprint/features/auth/presentation/pages/forgot_password_page.dart';
-import 'package:flutter_blueprint/features/auth/presentation/pages/login_page.dart';
-import 'package:flutter_blueprint/features/auth/presentation/pages/signup_page.dart';
-import 'package:flutter_blueprint/features/home/presentation/pages/home_page.dart';
+import 'package:{{project_name.snakeCase()}}/core/router/route_names.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/presentation/pages/forgot_password_page.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/presentation/pages/login_page.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/presentation/pages/signup_page.dart';
+import 'package:{{project_name.snakeCase()}}/features/home/presentation/pages/home_page.dart';
 import 'package:go_router/go_router.dart';
 
 class AppRouter {

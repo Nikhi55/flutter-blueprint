@@ -1,7 +1,7 @@
 // RIVERPOD_FILE
 import 'package:flutter/foundation.dart';
-import 'package:flutter_blueprint/features/auth/presentation/state/riverpod/auth_notifier.dart';
-import 'package:flutter_blueprint/features/auth/presentation/state/riverpod/auth_state.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/riverpod/auth_notifier.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/riverpod/auth_state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final routerNotifierProvider =

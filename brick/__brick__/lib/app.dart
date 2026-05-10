@@ -1,24 +1,24 @@
 import 'package:flutter/material.dart';
 // BLOC_START
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_blueprint/core/di/injection.dart';
-import 'package:flutter_blueprint/core/router/router_notifier.bloc.dart';
-import 'package:flutter_blueprint/core/theme/theme_cubit.dart';
-import 'package:flutter_blueprint/features/auth/presentation/state/bloc/auth_bloc.dart';
-import 'package:flutter_blueprint/features/auth/presentation/state/bloc/auth_event.dart';
+import 'package:{{project_name.snakeCase()}}/core/di/injection.dart';
+import 'package:{{project_name.snakeCase()}}/core/router/router_notifier.bloc.dart';
+import 'package:{{project_name.snakeCase()}}/core/theme/theme_cubit.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/bloc/auth_bloc.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/bloc/auth_event.dart';
 // BLOC_END
 // RIVERPOD_START
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_blueprint/core/router/router_notifier.dart';
-import 'package:flutter_blueprint/core/theme/theme_provider.dart';
-import 'package:flutter_blueprint/features/auth/presentation/state/riverpod/auth_notifier.dart';
+import 'package:{{project_name.snakeCase()}}/core/router/router_notifier.dart';
+import 'package:{{project_name.snakeCase()}}/core/theme/theme_provider.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/riverpod/auth_notifier.dart';
 // RIVERPOD_END
-import 'package:flutter_blueprint/core/constants/app_constants.dart';
+import 'package:{{project_name.snakeCase()}}/core/constants/app_constants.dart';
 // DEBUG_START
-import 'package:flutter_blueprint/core/debug/debug_overlay.dart';
+import 'package:{{project_name.snakeCase()}}/core/debug/debug_overlay.dart';
 // DEBUG_END
-import 'package:flutter_blueprint/core/router/app_router.dart';
-import 'package:flutter_blueprint/core/theme/app_theme.dart';
+import 'package:{{project_name.snakeCase()}}/core/router/app_router.dart';
+import 'package:{{project_name.snakeCase()}}/core/theme/app_theme.dart';
 
 // RIVERPOD_START
 class App extends ConsumerStatefulWidget {

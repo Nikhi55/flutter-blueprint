@@ -1,4 +1,4 @@
-package com.example.flutter_blueprint
+package {{org_name}}.{{project_name.snakeCase()}}
 
 import io.flutter.embedding.android.FlutterActivity
 

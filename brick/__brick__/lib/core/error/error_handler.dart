@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter_blueprint/core/error/crash_reporter.dart';
-import 'package:flutter_blueprint/core/utils/app_logger.dart';
+import 'package:{{project_name.snakeCase()}}/core/error/crash_reporter.dart';
+import 'package:{{project_name.snakeCase()}}/core/utils/app_logger.dart';
 
 void setupErrorHandling(CrashReporter crashReporter) {
   FlutterError.onError = (details) {

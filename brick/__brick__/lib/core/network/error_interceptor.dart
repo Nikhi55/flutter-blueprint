@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:flutter_blueprint/core/error/exceptions.dart';
+import 'package:{{project_name.snakeCase()}}/core/error/exceptions.dart';
 
 class ErrorInterceptor extends Interceptor {
   @override

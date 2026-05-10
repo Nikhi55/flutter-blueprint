@@ -28,9 +28,16 @@ void run(HookContext context) {
     throw Exception('Invalid project_name');
   }
 
+  // Convert reverse-DNS org_name to a directory path:
+  //   com.example -> com/example
+  //   com.acme.app -> com/acme/app
+  // Used in Android's package directory structure.
+  final orgPath = org.replaceAll('.', '/');
+
   context.vars = {
     ...context.vars,
     'use_riverpod': sm == 'riverpod',
     'use_bloc': sm == 'bloc',
+    'org_path': orgPath,
   };
 }

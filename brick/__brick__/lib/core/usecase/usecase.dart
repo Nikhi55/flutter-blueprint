@@ -1,4 +1,4 @@
-import 'package:flutter_blueprint/core/utils/typedefs.dart';
+import 'package:{{project_name.snakeCase()}}/core/utils/typedefs.dart';
 
 // Single-method abstract is intentional: provides a uniform `call(params)`
 // contract enforced across all use cases.

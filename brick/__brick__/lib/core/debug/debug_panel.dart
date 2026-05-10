@@ -1,8 +1,8 @@
 // DEBUG_FILE
 import 'package:flutter/material.dart';
-import 'package:flutter_blueprint/core/debug/api_log_viewer.dart';
-import 'package:flutter_blueprint/core/debug/device_info_viewer.dart';
-import 'package:flutter_blueprint/core/debug/prefs_editor.dart';
+import 'package:{{project_name.snakeCase()}}/core/debug/api_log_viewer.dart';
+import 'package:{{project_name.snakeCase()}}/core/debug/device_info_viewer.dart';
+import 'package:{{project_name.snakeCase()}}/core/debug/prefs_editor.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class DebugPanel extends StatelessWidget {

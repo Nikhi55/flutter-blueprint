@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 // BLOC_START
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_blueprint/core/theme/theme_cubit.dart';
-import 'package:flutter_blueprint/features/auth/presentation/state/bloc/auth_bloc.dart';
-import 'package:flutter_blueprint/features/auth/presentation/state/bloc/auth_event.dart';
-import 'package:flutter_blueprint/features/auth/presentation/state/bloc/auth_state.dart'
+import 'package:{{project_name.snakeCase()}}/core/theme/theme_cubit.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/bloc/auth_bloc.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/bloc/auth_event.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/bloc/auth_state.dart'
     as bloc_state;
 // BLOC_END
 // RIVERPOD_START
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_blueprint/core/theme/theme_provider.dart';
-import 'package:flutter_blueprint/features/auth/presentation/state/riverpod/auth_notifier.dart';
-import 'package:flutter_blueprint/features/auth/presentation/state/riverpod/auth_state.dart'
+import 'package:{{project_name.snakeCase()}}/core/theme/theme_provider.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/riverpod/auth_notifier.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/riverpod/auth_state.dart'
     as riverpod_state;
 // RIVERPOD_END
-import 'package:flutter_blueprint/core/utils/extensions/context_extensions.dart';
+import 'package:{{project_name.snakeCase()}}/core/utils/extensions/context_extensions.dart';
 
 // RIVERPOD_START
 class HomePage extends ConsumerWidget {

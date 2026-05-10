@@ -3,8 +3,8 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:flutter_blueprint/core/network/network_info.dart';
-import 'package:flutter_blueprint/core/utils/app_logger.dart';
+import 'package:{{project_name.snakeCase()}}/core/network/network_info.dart';
+import 'package:{{project_name.snakeCase()}}/core/utils/app_logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SyncQueueStatus {

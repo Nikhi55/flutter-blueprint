@@ -2,10 +2,10 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:flutter_blueprint/core/cache/cache_manager.dart';
-import 'package:flutter_blueprint/core/cache/cache_policy.dart';
-import 'package:flutter_blueprint/core/error/exceptions.dart';
-import 'package:flutter_blueprint/core/network/network_info.dart';
+import 'package:{{project_name.snakeCase()}}/core/cache/cache_manager.dart';
+import 'package:{{project_name.snakeCase()}}/core/cache/cache_policy.dart';
+import 'package:{{project_name.snakeCase()}}/core/error/exceptions.dart';
+import 'package:{{project_name.snakeCase()}}/core/network/network_info.dart';
 
 class CacheInterceptor extends Interceptor {
   CacheInterceptor({

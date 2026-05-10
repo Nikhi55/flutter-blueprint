@@ -1,16 +1,16 @@
 import 'package:dio/dio.dart';
 // CACHE_START
-import 'package:flutter_blueprint/core/cache/cache_interceptor.dart';
-import 'package:flutter_blueprint/core/cache/sync_queue.dart';
+import 'package:{{project_name.snakeCase()}}/core/cache/cache_interceptor.dart';
+import 'package:{{project_name.snakeCase()}}/core/cache/sync_queue.dart';
 // CACHE_END
-import 'package:flutter_blueprint/core/constants/api_constants.dart';
+import 'package:{{project_name.snakeCase()}}/core/constants/api_constants.dart';
 // DEBUG_START
 import 'package:flutter/foundation.dart';
-import 'package:flutter_blueprint/core/debug/api_log_interceptor.dart';
+import 'package:{{project_name.snakeCase()}}/core/debug/api_log_interceptor.dart';
 // DEBUG_END
-import 'package:flutter_blueprint/core/network/api_interceptor.dart';
-import 'package:flutter_blueprint/core/network/auth_interceptor.dart';
-import 'package:flutter_blueprint/core/network/error_interceptor.dart';
+import 'package:{{project_name.snakeCase()}}/core/network/api_interceptor.dart';
+import 'package:{{project_name.snakeCase()}}/core/network/auth_interceptor.dart';
+import 'package:{{project_name.snakeCase()}}/core/network/error_interceptor.dart';
 
 class DioClient {
   DioClient._();

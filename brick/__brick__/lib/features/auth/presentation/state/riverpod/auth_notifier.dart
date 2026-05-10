@@ -1,12 +1,12 @@
 // RIVERPOD_FILE
-import 'package:flutter_blueprint/core/di/providers.dart';
-import 'package:flutter_blueprint/core/usecase/usecase.dart';
-import 'package:flutter_blueprint/features/auth/domain/usecases/forgot_password_usecase.dart';
-import 'package:flutter_blueprint/features/auth/domain/usecases/get_current_user_usecase.dart';
-import 'package:flutter_blueprint/features/auth/domain/usecases/login_usecase.dart';
-import 'package:flutter_blueprint/features/auth/domain/usecases/logout_usecase.dart';
-import 'package:flutter_blueprint/features/auth/domain/usecases/signup_usecase.dart';
-import 'package:flutter_blueprint/features/auth/presentation/state/riverpod/auth_state.dart';
+import 'package:{{project_name.snakeCase()}}/core/di/providers.dart';
+import 'package:{{project_name.snakeCase()}}/core/usecase/usecase.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/domain/usecases/forgot_password_usecase.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/domain/usecases/get_current_user_usecase.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/domain/usecases/login_usecase.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/domain/usecases/logout_usecase.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/domain/usecases/signup_usecase.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/presentation/state/riverpod/auth_state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final authNotifierProvider =

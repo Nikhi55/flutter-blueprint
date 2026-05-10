@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_blueprint/core/theme/app_colors.dart';
+import 'package:{{project_name.snakeCase()}}/core/theme/app_colors.dart';
 
 class AppColorScheme extends ThemeExtension<AppColorScheme> {
   const AppColorScheme({

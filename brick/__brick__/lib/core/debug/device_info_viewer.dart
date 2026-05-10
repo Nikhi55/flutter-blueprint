@@ -3,8 +3,8 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_blueprint/core/constants/app_constants.dart';
-import 'package:flutter_blueprint/core/env/env_config.dart';
+import 'package:{{project_name.snakeCase()}}/core/constants/app_constants.dart';
+import 'package:{{project_name.snakeCase()}}/core/env/env_config.dart';
 
 class DeviceInfoViewer extends StatelessWidget {
   const DeviceInfoViewer({super.key});

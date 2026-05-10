@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 // RESPONSIVE_START
-import 'package:flutter_blueprint/core/responsive/responsive_breakpoints.dart';
-import 'package:flutter_blueprint/core/responsive/responsive_value.dart';
+import 'package:{{project_name.snakeCase()}}/core/responsive/responsive_breakpoints.dart';
+import 'package:{{project_name.snakeCase()}}/core/responsive/responsive_value.dart';
 // RESPONSIVE_END
 
 extension BuildContextX on BuildContext {

@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
-import 'package:flutter_blueprint/core/constants/api_constants.dart';
-import 'package:flutter_blueprint/features/auth/data/models/auth_response_model.dart';
-import 'package:flutter_blueprint/features/auth/data/models/login_request_model.dart';
-import 'package:flutter_blueprint/features/auth/data/models/signup_request_model.dart';
-import 'package:flutter_blueprint/features/auth/data/models/user_model.dart';
+import 'package:{{project_name.snakeCase()}}/core/constants/api_constants.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/data/models/auth_response_model.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/data/models/login_request_model.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/data/models/signup_request_model.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/data/models/user_model.dart';
 import 'package:retrofit/retrofit.dart';
 
 part 'auth_remote_data_source.g.dart';

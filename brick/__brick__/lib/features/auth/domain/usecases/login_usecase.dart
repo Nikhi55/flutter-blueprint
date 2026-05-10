@@ -1,7 +1,7 @@
-import 'package:flutter_blueprint/core/usecase/usecase.dart';
-import 'package:flutter_blueprint/core/utils/typedefs.dart';
-import 'package:flutter_blueprint/features/auth/domain/entities/user.dart';
-import 'package:flutter_blueprint/features/auth/domain/repositories/auth_repository.dart';
+import 'package:{{project_name.snakeCase()}}/core/usecase/usecase.dart';
+import 'package:{{project_name.snakeCase()}}/core/utils/typedefs.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/domain/entities/user.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/domain/repositories/auth_repository.dart';
 
 class LoginUsecase extends UseCase<User, LoginParams> {
   LoginUsecase(this._repository);

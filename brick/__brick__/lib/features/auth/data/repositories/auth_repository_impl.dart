@@ -1,15 +1,15 @@
 import 'package:dartz/dartz.dart';
-import 'package:flutter_blueprint/core/error/exceptions.dart';
-import 'package:flutter_blueprint/core/error/failures.dart';
-import 'package:flutter_blueprint/core/network/network_info.dart';
-import 'package:flutter_blueprint/core/utils/typedefs.dart';
-import 'package:flutter_blueprint/features/auth/data/datasources/auth_local_data_source.dart';
-import 'package:flutter_blueprint/features/auth/data/datasources/auth_remote_data_source.dart';
-import 'package:flutter_blueprint/features/auth/data/models/login_request_model.dart';
-import 'package:flutter_blueprint/features/auth/data/models/signup_request_model.dart';
-import 'package:flutter_blueprint/features/auth/data/models/user_model.dart';
-import 'package:flutter_blueprint/features/auth/domain/entities/user.dart';
-import 'package:flutter_blueprint/features/auth/domain/repositories/auth_repository.dart';
+import 'package:{{project_name.snakeCase()}}/core/error/exceptions.dart';
+import 'package:{{project_name.snakeCase()}}/core/error/failures.dart';
+import 'package:{{project_name.snakeCase()}}/core/network/network_info.dart';
+import 'package:{{project_name.snakeCase()}}/core/utils/typedefs.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/data/datasources/auth_local_data_source.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/data/datasources/auth_remote_data_source.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/data/models/login_request_model.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/data/models/signup_request_model.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/data/models/user_model.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/domain/entities/user.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/domain/repositories/auth_repository.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl({

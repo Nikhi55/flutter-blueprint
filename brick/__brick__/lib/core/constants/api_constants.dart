@@ -1,4 +1,4 @@
-import 'package:flutter_blueprint/core/env/env_config.dart';
+import 'package:{{project_name.snakeCase()}}/core/env/env_config.dart';
 
 class ApiConstants {
   ApiConstants._();

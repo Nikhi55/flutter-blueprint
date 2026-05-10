@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:flutter_blueprint/core/env/env_config.dart';
-import 'package:flutter_blueprint/core/utils/app_logger.dart';
+import 'package:{{project_name.snakeCase()}}/core/env/env_config.dart';
+import 'package:{{project_name.snakeCase()}}/core/utils/app_logger.dart';
 
 class ApiInterceptor extends Interceptor {
   @override

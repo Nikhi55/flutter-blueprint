@@ -1,4 +1,4 @@
-name: flutter_blueprint
+name: {{project_name.snakeCase()}}
 description: "A customizable Flutter boilerplate with Clean Architecture"
 publish_to: 'none'
 version: 1.0.0+1

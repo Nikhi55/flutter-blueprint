@@ -1,6 +1,6 @@
 // RESPONSIVE_FILE
 import 'package:flutter/widgets.dart';
-import 'package:flutter_blueprint/core/responsive/responsive_breakpoints.dart';
+import 'package:{{project_name.snakeCase()}}/core/responsive/responsive_breakpoints.dart';
 
 class ResponsiveValue<T> {
   const ResponsiveValue({

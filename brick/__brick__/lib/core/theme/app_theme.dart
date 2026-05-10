@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_blueprint/core/theme/app_colors.dart';
-import 'package:flutter_blueprint/core/theme/app_text_styles.dart';
-import 'package:flutter_blueprint/core/theme/color_scheme_extension.dart';
+import 'package:{{project_name.snakeCase()}}/core/theme/app_colors.dart';
+import 'package:{{project_name.snakeCase()}}/core/theme/app_text_styles.dart';
+import 'package:{{project_name.snakeCase()}}/core/theme/color_scheme_extension.dart';
 
 class AppTheme {
   AppTheme._();

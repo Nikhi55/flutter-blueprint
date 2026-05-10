@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:flutter_blueprint/core/constants/app_constants.dart';
-import 'package:flutter_blueprint/core/error/exceptions.dart';
-import 'package:flutter_blueprint/features/auth/data/models/user_model.dart';
+import 'package:{{project_name.snakeCase()}}/core/constants/app_constants.dart';
+import 'package:{{project_name.snakeCase()}}/core/error/exceptions.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/data/models/user_model.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 abstract class AuthLocalDataSource {

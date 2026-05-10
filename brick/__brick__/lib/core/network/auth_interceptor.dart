@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
-import 'package:flutter_blueprint/core/constants/api_constants.dart';
-import 'package:flutter_blueprint/core/constants/app_constants.dart';
-import 'package:flutter_blueprint/core/network/dio_client.dart';
-import 'package:flutter_blueprint/core/utils/app_logger.dart';
+import 'package:{{project_name.snakeCase()}}/core/constants/api_constants.dart';
+import 'package:{{project_name.snakeCase()}}/core/constants/app_constants.dart';
+import 'package:{{project_name.snakeCase()}}/core/network/dio_client.dart';
+import 'package:{{project_name.snakeCase()}}/core/utils/app_logger.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class AuthInterceptor extends QueuedInterceptor {

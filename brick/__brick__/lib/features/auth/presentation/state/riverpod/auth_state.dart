@@ -1,5 +1,5 @@
 // RIVERPOD_FILE
-import 'package:flutter_blueprint/features/auth/domain/entities/user.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/domain/entities/user.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'auth_state.freezed.dart';

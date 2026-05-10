@@ -1,7 +1,7 @@
 // BLOC_FILE
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_blueprint/core/constants/app_constants.dart';
+import 'package:{{project_name.snakeCase()}}/core/constants/app_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ThemeCubit extends Cubit<ThemeMode> {

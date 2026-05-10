@@ -1,4 +1,4 @@
-import 'package:flutter_blueprint/features/auth/data/models/user_model.dart';
+import 'package:{{project_name.snakeCase()}}/features/auth/data/models/user_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'auth_response_model.freezed.dart';

@@ -2,7 +2,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_blueprint/core/debug/api_log_interceptor.dart';
+import 'package:{{project_name.snakeCase()}}/core/debug/api_log_interceptor.dart';
 
 class ApiLogViewer extends StatelessWidget {
   const ApiLogViewer({super.key});
