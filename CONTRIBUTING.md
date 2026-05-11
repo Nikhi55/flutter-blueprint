@@ -85,7 +85,7 @@ mason make flutter_blueprint \
   -o ./example
 ```
 
-Then commit. CI should regenerate it on every brick change (TODO).
+Then commit the result. Reviewers will check the example for drift against `brick/__brick__/` during PR review.
 
 ## PR process
 
