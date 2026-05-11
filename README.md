@@ -114,10 +114,14 @@ flutter-blueprint/
 
 | Version | Description |
 |---|---|
-| `v2.0.0` | Mason brick (current) |
-| `v1.0.0` | Original `git clone && dart run setup/setup.dart` CLI version |
+| `v2.2.0` | Generated projects ship with onboarding docs (`ARCHITECTURE.md`, `ADDING_A_FEATURE.md`, `STATE_MANAGEMENT.md`) and inline banner comments. Path bug fix. **Current.** |
+| `v2.1.0` | 16-scenario CI matrix, generated tests (`Validators`, `LoginUsecase`, smoke widget test), CONTRIBUTING/CODE_OF_CONDUCT/templates. |
+| `v2.0.0` | Converted to Mason brick (zero IDE errors on first clone). |
+| `v1.0.0` | Original `git clone && dart run setup/setup.dart` CLI version. |
 
-To use v1: `git checkout v1.0.0` and follow the README at that tag.
+The full changelog lives in [`CHANGELOG.md`](CHANGELOG.md). Each release also has notes on [GitHub Releases](https://github.com/Nikhi55/flutter-blueprint/releases).
+
+To use v1 (legacy CLI): `git checkout v1.0.0` and follow the README at that tag.
 
 ## License
 
