@@ -1,3 +1,20 @@
+// ╔══════════════════════════════════════════════════════════════════════════╗
+// ║  DEPENDENCY INJECTION (Riverpod)                                          ║
+// ║                                                                            ║
+// ║  All providers live here, top-down by layer:                              ║
+// ║    1. External (Dio, SharedPreferences, etc.)                              ║
+// ║    2. Core services (network, cache, etc.)                                 ║
+// ║    3. Data sources                                                         ║
+// ║    4. Repositories                                                         ║
+// ║    5. Use cases                                                            ║
+// ║                                                                            ║
+// ║  Notifiers DO NOT live here — they live next to their state file in       ║
+// ║  features/<feature>/presentation/state/.                                   ║
+// ║                                                                            ║
+// ║  To add a new feature's providers: append below in the order above.       ║
+// ║  See docs/ADDING_A_FEATURE.md for a worked example.                       ║
+// ╚══════════════════════════════════════════════════════════════════════════╝
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
 {{#include_cache}}

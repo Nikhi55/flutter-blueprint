@@ -1,3 +1,22 @@
+// ╔══════════════════════════════════════════════════════════════════════════╗
+// ║  ENV CONFIG                                                               ║
+// ║                                                                            ║
+// ║  Reads .env.{dev,staging,prod} based on --dart-define=ENV=...             ║
+// ║                                                                            ║
+// ║  Run with:                                                                ║
+// ║    flutter run --dart-define=ENV=dev                                      ║
+// ║    flutter run --dart-define=ENV=staging                                  ║
+// ║    flutter run --dart-define=ENV=prod                                     ║
+// ║                                                                            ║
+// ║  To add a new env variable:                                               ║
+// ║    1. Add it to all three .env.* files (and .env.example)                 ║
+// ║    2. Expose it here as a static getter                                   ║
+// ║                                                                            ║
+// ║  ⚠️ Don't put real secrets in .env files. They're for non-sensitive       ║
+// ║     config only. Real secrets belong in platform secure storage or         ║
+// ║     in CI variables injected at build time.                                ║
+// ╚══════════════════════════════════════════════════════════════════════════╝
+
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class EnvConfig {

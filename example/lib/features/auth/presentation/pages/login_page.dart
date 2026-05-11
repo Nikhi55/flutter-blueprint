@@ -1,3 +1,7 @@
+// Reference implementation: a stateful form page that listens to auth state
+// and dispatches an action. Copy this layout when adding feature pages.
+// See docs/ADDING_A_FEATURE.md.
+
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';

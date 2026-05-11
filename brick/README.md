@@ -46,3 +46,17 @@ Then:
 cd <project_name>
 flutter run --dart-define=ENV=dev
 ```
+
+## Docs that ship with every generated project
+
+Each generated project includes:
+
+- `README.md` — quick start, architecture diagram, daily commands
+- `docs/ARCHITECTURE.md` — the clean architecture layers explained
+- `docs/ADDING_A_FEATURE.md` — step-by-step walkthrough with checklist
+- `docs/STATE_MANAGEMENT.md` — patterns and conventions for your chosen state mgmt
+
+Every key file (`main.dart`, `app.dart`, DI, theme, router, env, error) has a
+banner comment explaining what it does and what to edit when you need to
+change it. Open the generated project in your IDE and start reading from
+`main.dart` — you'll find your way.

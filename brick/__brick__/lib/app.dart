@@ -1,3 +1,17 @@
+// ╔══════════════════════════════════════════════════════════════════════════╗
+// ║  ROOT WIDGET                                                              ║
+// ║                                                                            ║
+// ║  Wires the three things every app needs:                                  ║
+// ║    • Theme       (core/theme/app_theme.dart — edit colors there)          ║
+// ║    • Router      (core/router/app_router.dart — add routes there)         ║
+// ║    • State root  ({{#use_riverpod}}Riverpod ProviderScope is in main.dart{{/use_riverpod}}{{#use_bloc}}MultiBlocProvider here{{/use_bloc}})
+// ║                                                                            ║
+// ║  Common changes:                                                           ║
+// ║    • Change app name:    edit AppConstants.appName                         ║
+// ║    • Disable banner:     debugShowCheckedModeBanner is already false       ║
+// ║    • Add localization:   add localizationsDelegates + supportedLocales     ║
+// ╚══════════════════════════════════════════════════════════════════════════╝
+
 import 'package:flutter/material.dart';
 {{#use_bloc}}
 import 'package:flutter_bloc/flutter_bloc.dart';

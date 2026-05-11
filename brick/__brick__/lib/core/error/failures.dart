@@ -1,3 +1,23 @@
+// ╔══════════════════════════════════════════════════════════════════════════╗
+// ║  FAILURE TYPES                                                            ║
+// ║                                                                            ║
+// ║  The semantic errors your app cares about. Use cases return               ║
+// ║  Either<Failure, T>; presentation only ever sees a Failure, never raw      ║
+// ║  DioException / FormatException.                                          ║
+// ║                                                                            ║
+// ║  To add a new failure type:                                               ║
+// ║    1. Add a factory below: `const factory Failure.myNew(...) = MyNew;`    ║
+// ║    2. Update the conversion in repository impls (see auth_repository_impl) ║
+// ║    3. Handle it in UI via pattern matching                                 ║
+// ║                                                                            ║
+// ║  Pattern match like:                                                       ║
+// ║    switch (failure) {                                                     ║
+// ║      ServerFailure(:final message) => ...,                                 ║
+// ║      NetworkFailure() => ...,                                              ║
+// ║      AuthFailure(:final message) => ...,                                   ║
+// ║    }                                                                       ║
+// ╚══════════════════════════════════════════════════════════════════════════╝
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'failures.freezed.dart';

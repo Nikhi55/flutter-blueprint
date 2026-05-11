@@ -1,3 +1,17 @@
+// ╔══════════════════════════════════════════════════════════════════════════╗
+// ║  ROOT WIDGET                                                              ║
+// ║                                                                            ║
+// ║  Wires the three things every app needs:                                  ║
+// ║    • Theme       (core/theme/app_theme.dart — edit colors there)          ║
+// ║    • Router      (core/router/app_router.dart — add routes there)         ║
+// ║    • State root  (Riverpod ProviderScope is in main.dart)
+// ║                                                                            ║
+// ║  Common changes:                                                           ║
+// ║    • Change app name:    edit AppConstants.appName                         ║
+// ║    • Disable banner:     debugShowCheckedModeBanner is already false       ║
+// ║    • Add localization:   add localizationsDelegates + supportedLocales     ║
+// ╚══════════════════════════════════════════════════════════════════════════╝
+
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';

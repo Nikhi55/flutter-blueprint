@@ -5,6 +5,7 @@ class Validators {
     if (value == null || value.isEmpty) {
       return 'Email is required';
     }
+    // Accepts standard email formats including plus-aliases (e.g. user+tag@domain.tld).
     final emailRegex = RegExp(r'^[\w.+-]+@([\w-]+\.)+[\w-]{2,}$');
     if (!emailRegex.hasMatch(value)) {
       return 'Please enter a valid email';

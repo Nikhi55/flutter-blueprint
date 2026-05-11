@@ -1,3 +1,8 @@
+# 1.2.0
+
+- Generated projects now ship with `docs/ARCHITECTURE.md`, `docs/ADDING_A_FEATURE.md`, `docs/STATE_MANAGEMENT.md`, and a top-level `README.md` with a Mermaid architecture diagram.
+- Key source files have onboarding banner comments explaining their purpose and where to edit.
+
 # 1.1.0
 
 - Generated projects now ship with a starter test suite (`Validators`, `LoginUsecase`, smoke widget test).

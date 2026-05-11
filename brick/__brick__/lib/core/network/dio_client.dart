@@ -1,3 +1,22 @@
+// ╔══════════════════════════════════════════════════════════════════════════╗
+// ║  HTTP CLIENT (Dio)                                                        ║
+// ║                                                                            ║
+// ║  One Dio instance for the whole app, with interceptors in order:          ║
+// ║    1. ApiInterceptor       (adds API key + logs)                          ║
+// ║    {{#include_cache}}2. CacheInterceptor     (read/write cache, offline fallback)    {{/include_cache}}{{^include_cache}}—{{/include_cache}}
+// ║    {{#include_cache}}3{{/include_cache}}{{^include_cache}}2{{/include_cache}}. AuthInterceptor      (adds bearer token, 401 → token refresh)   ║
+// ║    {{#include_cache}}4{{/include_cache}}{{^include_cache}}3{{/include_cache}}. ErrorInterceptor     (DioException → typed Exception)            ║
+// ║    {{#include_cache}}5. SyncQueueInterceptor (queues failed mutations for replay)    {{/include_cache}}{{^include_cache}}—{{/include_cache}}
+// ║    {{#include_debug}}6. ApiLogInterceptor    (records every request for the debug overlay){{/include_debug}}{{^include_debug}}—{{/include_debug}}
+// ║                                                                            ║
+// ║  Order matters: interceptors run top-down on request and bottom-up on     ║
+// ║  response. The cache and sync-queue interceptors sit around the auth      ║
+// ║  layer so cached responses don't trigger 401 refreshes.                   ║
+// ║                                                                            ║
+// ║  createPlainDio() is used inside the auth refresh flow to avoid           ║
+// ║  re-triggering the AuthInterceptor recursively.                           ║
+// ╚══════════════════════════════════════════════════════════════════════════╝
+
 import 'package:dio/dio.dart';
 {{#include_cache}}
 import 'package:{{project_name.snakeCase()}}/core/cache/cache_interceptor.dart';
