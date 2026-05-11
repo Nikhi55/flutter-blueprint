@@ -1,3 +1,21 @@
+// ╔══════════════════════════════════════════════════════════════════════════╗
+// ║  DEPENDENCY INJECTION (GetIt)                                             ║
+// ║                                                                            ║
+// ║  All registrations live in configureDependencies() below, top-down:       ║
+// ║    1. External (Dio, FlutterSecureStorage, etc.)                           ║
+// ║    2. Core services (network, cache, etc.)                                 ║
+// ║    3. Data sources                                                         ║
+// ║    4. Repositories                                                         ║
+// ║    5. Use cases                                                            ║
+// ║    6. Blocs (registerFactory — new instance per request)                   ║
+// ║                                                                            ║
+// ║  Use registerLazySingleton for shared services, registerFactory for       ║
+// ║  things that should be recreated each time (blocs, page-scoped state).    ║
+// ║                                                                            ║
+// ║  To add a new feature: append below following the same layer order.       ║
+// ║  See docs/ADDING_A_FEATURE.md for a worked example.                       ║
+// ╚══════════════════════════════════════════════════════════════════════════╝
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
 {{#include_cache}}

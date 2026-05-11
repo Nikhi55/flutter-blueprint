@@ -1,3 +1,19 @@
+// ╔══════════════════════════════════════════════════════════════════════════╗
+// ║  ROUTER                                                                   ║
+// ║                                                                            ║
+// ║  GoRouter setup with auth-aware redirects.                                ║
+// ║                                                                            ║
+// ║  To add a route:                                                          ║
+// ║    1. Add a name constant to core/router/route_names.dart                 ║
+// ║    2. Add a GoRoute below in _routes                                      ║
+// ║    3. If the route requires auth, the redirect logic already handles it   ║
+// ║       — just don't add the path to the `unauthRoutes` set                 ║
+// ║                                                                            ║
+// ║  Deep linking:                                                            ║
+// ║    Already supported by GoRouter. Add android intent-filters and iOS      ║
+// ║    associated domains in the platform manifests to handle external URLs.  ║
+// ╚══════════════════════════════════════════════════════════════════════════╝
+
 import 'package:flutter/material.dart';
 
 import 'package:flutter_blueprint_example/core/router/router_notifier.dart';

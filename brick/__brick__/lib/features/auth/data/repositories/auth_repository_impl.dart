@@ -1,3 +1,17 @@
+// ╔══════════════════════════════════════════════════════════════════════════╗
+// ║  REPOSITORY IMPLEMENTATION (reference)                                    ║
+// ║                                                                            ║
+// ║  This is the pattern to copy when adding a feature. Three responsibilities:║
+// ║    1. Map DTOs (UserModel) → entities (User) via toEntity()               ║
+// ║    2. Catch exceptions from data sources, convert to typed Failures       ║
+// ║    3. Decide between remote and local based on connectivity                ║
+// ║                                                                            ║
+// ║  The pattern: try → call data source → map to entity → wrap in Right.     ║
+// ║                Catch typed exceptions → wrap in Left(Failure.xxx).         ║
+// ║                                                                            ║
+// ║  See docs/ADDING_A_FEATURE.md for a walkthrough of copying this pattern.  ║
+// ╚══════════════════════════════════════════════════════════════════════════╝
+
 import 'package:dartz/dartz.dart';
 import 'package:{{project_name.snakeCase()}}/core/error/exceptions.dart';
 import 'package:{{project_name.snakeCase()}}/core/error/failures.dart';

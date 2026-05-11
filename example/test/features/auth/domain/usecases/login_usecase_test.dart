@@ -20,28 +20,37 @@ void main() {
     usecase = LoginUsecase(repository);
   });
 
-  test('forwards to AuthRepository.login and returns User on success', () async {
-    when(() => repository.login(
+  test(
+    'forwards to AuthRepository.login and returns User on success',
+    () async {
+      when(
+        () => repository.login(
           email: any(named: 'email'),
           password: any(named: 'password'),
-        )).thenAnswer((_) async => const Right(tUser));
+        ),
+      ).thenAnswer((_) async => const Right(tUser));
 
-    final result = await usecase(tParams);
+      final result = await usecase(tParams);
 
-    expect(result, const Right<Failure, User>(tUser));
-    verify(() => repository.login(
+      expect(result, const Right<Failure, User>(tUser));
+      verify(
+        () => repository.login(
           email: tParams.email,
           password: tParams.password,
-        )).called(1);
-    verifyNoMoreInteractions(repository);
-  });
+        ),
+      ).called(1);
+      verifyNoMoreInteractions(repository);
+    },
+  );
 
   test('forwards Failure from repository on error', () async {
     const failure = Failure.auth(message: 'Invalid credentials');
-    when(() => repository.login(
-          email: any(named: 'email'),
-          password: any(named: 'password'),
-        )).thenAnswer((_) async => const Left(failure));
+    when(
+      () => repository.login(
+        email: any(named: 'email'),
+        password: any(named: 'password'),
+      ),
+    ).thenAnswer((_) async => const Left(failure));
 
     final result = await usecase(tParams);
 

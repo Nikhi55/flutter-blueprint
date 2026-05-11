@@ -1,4 +1,4 @@
-package com.flutter_blueprint.example.flutter_blueprint_example
+package com.example.flutter_blueprint_example
 
 import io.flutter.embedding.android.FlutterActivity
 

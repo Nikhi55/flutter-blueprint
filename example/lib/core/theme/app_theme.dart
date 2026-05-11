@@ -1,3 +1,19 @@
+// ╔══════════════════════════════════════════════════════════════════════════╗
+// ║  THEME                                                                    ║
+// ║                                                                            ║
+// ║  Material 3 light + dark themes.                                          ║
+// ║                                                                            ║
+// ║  To customize:                                                            ║
+// ║    • Brand colors:    edit core/theme/app_colors.dart (especially seed)   ║
+// ║    • Typography:      edit core/theme/app_text_styles.dart                ║
+// ║    • Custom tokens:   edit core/theme/color_scheme_extension.dart         ║
+// ║      (e.g., success/warning/info colors not in Material's ColorScheme)    ║
+// ║                                                                            ║
+// ║  Access in widgets:                                                       ║
+// ║    Theme.of(context).colorScheme.primary                                  ║
+// ║    Theme.of(context).extension<AppColorScheme>()!.success                 ║
+// ╚══════════════════════════════════════════════════════════════════════════╝
+
 import 'package:flutter/material.dart';
 import 'package:flutter_blueprint_example/core/theme/app_colors.dart';
 import 'package:flutter_blueprint_example/core/theme/app_text_styles.dart';

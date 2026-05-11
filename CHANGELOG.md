@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.0 (Onboarding)
+
+- Generated projects ship with `docs/ARCHITECTURE.md`, `docs/ADDING_A_FEATURE.md`, `docs/STATE_MANAGEMENT.md`, and a `README.md` (with a Mermaid architecture diagram). Users have a clear path from "cloned" to "shipping" without reading our repo.
+- Key generated files (`main.dart`, `app.dart`, DI files, theme, router, env, failures, use case base, auth repository impl, login page, auth remote data source) now have banner comments explaining what they are and what to edit.
+- Brick version bumped to 1.2.0.
+
 ## 2.1.0 (Stabilization)
 
 - **CI matrix**: GitHub Actions now runs the full 16-scenario brick generation matrix on every PR (2 state mgmt × 2 cache × 2 responsive × 2 debug). Each scenario verifies `mason make` + `flutter pub get` + `build_runner` + `flutter analyze` + `flutter test`.

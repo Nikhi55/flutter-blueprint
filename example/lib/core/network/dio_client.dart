@@ -1,3 +1,22 @@
+// ╔══════════════════════════════════════════════════════════════════════════╗
+// ║  HTTP CLIENT (Dio)                                                        ║
+// ║                                                                            ║
+// ║  One Dio instance for the whole app, with interceptors in order:          ║
+// ║    1. ApiInterceptor       (adds API key + logs)                          ║
+// ║    2. CacheInterceptor     (read/write cache, offline fallback)
+// ║    3. AuthInterceptor      (adds bearer token, 401 → token refresh)   ║
+// ║    4. ErrorInterceptor     (DioException → typed Exception)            ║
+// ║    5. SyncQueueInterceptor (queues failed mutations for replay)
+// ║    6. ApiLogInterceptor    (records every request for the debug overlay)
+// ║                                                                            ║
+// ║  Order matters: interceptors run top-down on request and bottom-up on     ║
+// ║  response. The cache and sync-queue interceptors sit around the auth      ║
+// ║  layer so cached responses don't trigger 401 refreshes.                   ║
+// ║                                                                            ║
+// ║  createPlainDio() is used inside the auth refresh flow to avoid           ║
+// ║  re-triggering the AuthInterceptor recursively.                           ║
+// ╚══════════════════════════════════════════════════════════════════════════╝
+
 import 'package:dio/dio.dart';
 
 import 'package:flutter_blueprint_example/core/cache/cache_interceptor.dart';

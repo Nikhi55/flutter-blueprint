@@ -1,3 +1,7 @@
+// Reference implementation: a stateful form page that listens to auth state
+// and dispatches an action. Copy this layout when adding feature pages.
+// See docs/ADDING_A_FEATURE.md.
+
 import 'package:flutter/material.dart';
 {{#use_bloc}}
 import 'package:flutter_bloc/flutter_bloc.dart';
