@@ -18,31 +18,33 @@ dart pub global activate mason_cli
 
 ### Generate a project
 
-Pick any of the three install methods:
-
-#### Option A — Brickhub (recommended once published)
+#### Option A — Git URL (recommended)
 
 ```bash
 mason init                       # one-time, creates mason.yaml
-mason add flutter_blueprint
-mason make flutter_blueprint
-```
-
-#### Option B — Git URL
-
-```bash
 mason add flutter_blueprint \
   --git-url https://github.com/Nikhi55/flutter-blueprint \
   --git-path brick
 mason make flutter_blueprint
 ```
 
-#### Option C — Local path
+You'll be prompted for `project_name`, `org_name`, `state_management` (Riverpod or Bloc), three feature toggles, and `base_url`.
+
+#### Option B — Local path
 
 ```bash
 git clone https://github.com/Nikhi55/flutter-blueprint
 cd your-project-dir
 mason add flutter_blueprint --path /path/to/flutter-blueprint/brick
+mason make flutter_blueprint
+```
+
+#### Option C — Brickhub (planned)
+
+[brickhub.dev](https://brickhub.dev) is currently invite-only ([closed alpha](https://forms.gle/cG8XoR1wiVxPgyWW9)). Once accepted, this brick will be publishable and the install command becomes:
+
+```bash
+mason add flutter_blueprint
 mason make flutter_blueprint
 ```
 
@@ -114,7 +116,8 @@ flutter-blueprint/
 
 | Version | Description |
 |---|---|
-| `v2.2.0` | Generated projects ship with onboarding docs (`ARCHITECTURE.md`, `ADDING_A_FEATURE.md`, `STATE_MANAGEMENT.md`) and inline banner comments. Path bug fix. **Current.** |
+| `v2.3.0` | Public launch: repo public, topics added, README install order reworked (git URL now recommended; brickhub.dev section explains closed-alpha). **Current.** |
+| `v2.2.0` | Generated projects ship with onboarding docs (`ARCHITECTURE.md`, `ADDING_A_FEATURE.md`, `STATE_MANAGEMENT.md`) and inline banner comments. Path bug fix. |
 | `v2.1.0` | 16-scenario CI matrix, generated tests (`Validators`, `LoginUsecase`, smoke widget test), CONTRIBUTING/CODE_OF_CONDUCT/templates. |
 | `v2.0.0` | Converted to Mason brick (zero IDE errors on first clone). |
 | `v1.0.0` | Original `git clone && dart run setup/setup.dart` CLI version. |

@@ -1,3 +1,7 @@
+# 1.2.1
+
+- README: clarify that brickhub.dev is currently invite-only and lead with the git URL install method.
+
 # 1.2.0
 
 - Generated projects now ship with `docs/ARCHITECTURE.md`, `docs/ADDING_A_FEATURE.md`, `docs/STATE_MANAGEMENT.md`, and a top-level `README.md` with a Mermaid architecture diagram.

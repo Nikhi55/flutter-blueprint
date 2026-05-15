@@ -13,6 +13,17 @@ A production-ready Flutter starter brick. Generates a project with:
 
 ## Install
 
+Brickhub.dev is currently invite-only (closed alpha), so use the git URL until this brick is published there:
+
+```sh
+mason add flutter_blueprint \
+  --git-url https://github.com/Nikhi55/flutter-blueprint \
+  --git-path brick
+mason make flutter_blueprint
+```
+
+Once brickhub.dev access is granted, the install will simplify to:
+
 ```sh
 mason add flutter_blueprint
 mason make flutter_blueprint

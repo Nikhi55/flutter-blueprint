@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.3.0 (Public launch)
+
+- Repository made public on GitHub with 11 discoverability topics.
+- Description updated to reflect Mason brick reality (was stale, mentioning v1 CLI).
+- README install order reworked: git URL is now the recommended path; brickhub.dev section explains the closed-alpha status with a link to the access form.
+- Brick CHANGELOG: bumped to 1.2.1 with the same README clarification.
+- End-to-end smoke test from public git URL verified working: `mason add` + `mason make` produces a clean Flutter project (analyze 0 issues, 14 tests pass).
+
 ## 2.2.0 (Onboarding)
 
 - Generated projects ship with `docs/ARCHITECTURE.md`, `docs/ADDING_A_FEATURE.md`, `docs/STATE_MANAGEMENT.md`, and a `README.md` (with a Mermaid architecture diagram). Users have a clear path from "cloned" to "shipping" without reading our repo.
