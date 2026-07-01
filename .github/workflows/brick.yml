@@ -29,7 +29,7 @@ jobs:
     name: Brick lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Validate brick.yaml
         run: |
           # Mason will reject malformed brick.yaml when we run mason get later;
@@ -65,7 +65,7 @@ jobs:
         responsive: [true, false]
         debug: [true, false]
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -92,7 +92,7 @@ jobs:
     needs: lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Setup Java
         uses: actions/setup-java@v5
         with:
